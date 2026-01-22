@@ -1,6 +1,6 @@
 package learning.assignment_insurance.service.user;
 
-import learning.assignment_insurance.dto.UserAuthDTO;
+import learning.assignment_insurance.dto.user.UserAuthDTO;
 import learning.assignment_insurance.model.entity.User;
 import learning.assignment_insurance.repository.UserRepository;
 import learning.assignment_insurance.util.Roles;

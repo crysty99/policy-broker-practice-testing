@@ -7,7 +7,7 @@ import lombok.Data;
 import java.util.Set;
 
 @Entity
-@Table(name="Counties")
+@Table(name="counties")
 @Data
 public class County {
 
@@ -19,7 +19,10 @@ public class County {
     @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
     private String name;
 
-    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    @JoinColumn(name = "city_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "country_id", nullable = false)
+    private Country country;
+
+    @OneToMany(mappedBy = "county", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<City> cities;
 }

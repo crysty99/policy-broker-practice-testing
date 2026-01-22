@@ -1,7 +1,7 @@
 package learning.assignment_insurance.service.user;
 
 import jakarta.persistence.criteria.Predicate;
-import learning.assignment_insurance.dto.UserSearchDTO;
+import learning.assignment_insurance.dto.user.UserSearchDTO;
 import learning.assignment_insurance.model.entity.User;
 import learning.assignment_insurance.repository.UserRepository;
 import learning.assignment_insurance.service.SearchService;

@@ -1,6 +1,6 @@
 package learning.assignment_insurance.service.building;
 
-import learning.assignment_insurance.dto.BuildingDTO;
+import learning.assignment_insurance.dto.building.BuildingDTO;
 import learning.assignment_insurance.model.entity.Building;
 
 public interface BuildingService {

@@ -1,6 +1,6 @@
 package learning.assignment_insurance.service.building;
 
-import learning.assignment_insurance.dto.BuildingDTO;
+import learning.assignment_insurance.dto.building.BuildingDTO;
 import learning.assignment_insurance.model.entity.Building;
 import learning.assignment_insurance.repository.BuildingRepository;
 import org.apache.commons.lang3.NotImplementedException;

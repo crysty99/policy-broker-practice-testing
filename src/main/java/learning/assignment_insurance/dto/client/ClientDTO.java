@@ -1,25 +1,24 @@
-package learning.assignment_insurance.dto;
+package learning.assignment_insurance.dto.client;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import learning.assignment_insurance.model.embeddable.Address;
 import learning.assignment_insurance.util.ClientType;
 import lombok.Data;
 
 @Data
-public class ClientDTO {
+public class ClientDTO{
+    private String identificationNumber;
 
+    @NotNull
     private ClientType type;
-
+    @NotBlank
     private String name;
-
-    private String cnp;
-
-    private String cui;
-
+    @Email
     private String contactEmail;
 
     private String phoneNumber;
 
     private Address address;
-
-//    private Set<Building> buildings;
 }

@@ -1,4 +1,4 @@
-package learning.assignment_insurance.dto;
+package learning.assignment_insurance.dto.user;
 
 import learning.assignment_insurance.util.Roles;
 
