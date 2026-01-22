@@ -1,5 +1,6 @@
 package learning.assignment_insurance.exceptions;
 
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import org.hibernate.LazyInitializationException;
@@ -96,14 +97,14 @@ public class GlobalExceptionHandler {
         return Map.of("message", "Lipsește path variable: " + ex.getVariableName());
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
+    @ExceptionHandler({IllegalArgumentException.class, IllegalStateException.class})
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public Map<String, String> handleIllegalArgument(IllegalArgumentException ex) {
+    public Map<String, String> handleIllegalArgument(Exception ex) {
         return Map.of("message", ex.getMessage());
     }
 
     // --------- 404: Not found ----------
-    @ExceptionHandler({ResourceNotFoundException.class, UsernameNotFoundException.class, EmptyResultDataAccessException.class})
+    @ExceptionHandler({ResourceNotFoundException.class, UsernameNotFoundException.class, EmptyResultDataAccessException.class, EntityNotFoundException.class})
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public Map<String, String> handleNotFound(Exception ex) {
         if (ex instanceof EmptyResultDataAccessException) {

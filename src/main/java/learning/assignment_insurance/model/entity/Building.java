@@ -12,7 +12,7 @@ import lombok.Data;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name="Buildings")
+@Table(name="buildings")
 @Data
 public class Building {
 
@@ -23,6 +23,10 @@ public class Building {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "client_id", nullable = false)
     private Client owner;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "city_id", nullable = false)
+    private City city;
 
     @Embedded
     private Address address;
@@ -45,6 +49,7 @@ public class Building {
     private Double surfaceArea;
 
     @Column(precision = 19, scale = 2)
+    @DecimalMin(value = "0.0", message = "Insured value must not be negative")
     private BigDecimal insuredValue;
 
     @Embedded

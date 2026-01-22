@@ -1,4 +1,4 @@
-package learning.assignment_insurance.dto;
+package learning.assignment_insurance.dto.building;
 
 import learning.assignment_insurance.model.embeddable.Address;
 import learning.assignment_insurance.model.embeddable.RiskIndicators;

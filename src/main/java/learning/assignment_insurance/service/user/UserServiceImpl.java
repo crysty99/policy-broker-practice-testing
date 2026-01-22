@@ -1,7 +1,7 @@
 package learning.assignment_insurance.service.user;
 
-import learning.assignment_insurance.dto.UserDTO;
-import learning.assignment_insurance.exceptions.ResourceNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
+import learning.assignment_insurance.dto.user.UserDTO;
 import learning.assignment_insurance.model.entity.User;
 import learning.assignment_insurance.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +18,7 @@ public class UserServiceImpl implements UserService{
     }
 
     public User getUserById(Long id) {
-        return userRepository.getUserById(id).orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        return userRepository.getUserById(id).orElseThrow(() -> new EntityNotFoundException("User not found: " + id));
     }
 
     public User updateUser(Long id, UserDTO userDTO) {

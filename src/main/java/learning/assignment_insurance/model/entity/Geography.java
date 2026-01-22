@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
-@Table(name="Geographies")
+@Table(name="geographies")
 @Data
 public class Geography {
 
@@ -13,7 +13,7 @@ public class Geography {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @OneToOne(mappedBy = "Countries")
+    @OneToOne
     @JoinColumn(name = "country_id", nullable = false)
     private Country country;
 

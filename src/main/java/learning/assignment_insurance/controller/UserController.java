@@ -2,10 +2,15 @@ package learning.assignment_insurance.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
-import learning.assignment_insurance.dto.UserAuthDTO;
-import learning.assignment_insurance.dto.UserDTO;
-import learning.assignment_insurance.dto.UserSearchDTO;
+import learning.assignment_insurance.dto.*;
+import learning.assignment_insurance.dto.client.IdentifierChangeRequestSearchDTO;
+import learning.assignment_insurance.dto.user.UserAuthDTO;
+import learning.assignment_insurance.dto.user.UserDTO;
+import learning.assignment_insurance.dto.user.UserSearchDTO;
+import learning.assignment_insurance.model.entity.IdentifierChangeRequest;
 import learning.assignment_insurance.model.entity.User;
+import learning.assignment_insurance.service.client.IdentifierChangeRequestSearchServiceImpl;
+import learning.assignment_insurance.service.client.IdentifierChangeServiceImpl;
 import learning.assignment_insurance.service.user.UserAuthServiceImpl;
 import learning.assignment_insurance.service.user.UserSearchServiceImpl;
 import learning.assignment_insurance.service.user.UserServiceImpl;
@@ -17,6 +22,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.Map;
 
 @Validated
@@ -25,13 +31,17 @@ public class UserController {
 
     private final UserServiceImpl userServiceImpl;
     private final UserAuthServiceImpl userAuthService;
-    private final UserSearchServiceImpl userSearchServiceImpl;
+    private final UserSearchServiceImpl userSearchService;
+    private final IdentifierChangeServiceImpl identifierChangeService;
+    private final IdentifierChangeRequestSearchServiceImpl identifierChangeRequestSearchService;
 
     @Autowired
-    public UserController(UserServiceImpl userServiceImpl, UserAuthServiceImpl userAuthService, UserSearchServiceImpl userSearchServiceImpl) {
+    public UserController(UserServiceImpl userServiceImpl, UserAuthServiceImpl userAuthService, UserSearchServiceImpl userSearchService, IdentifierChangeServiceImpl identifierChangeService,  IdentifierChangeRequestSearchServiceImpl identifierChangeRequestSearchService) {
         this.userServiceImpl = userServiceImpl;
         this.userAuthService = userAuthService;
-        this.userSearchServiceImpl = userSearchServiceImpl;
+        this.userSearchService = userSearchService;
+        this.identifierChangeService = identifierChangeService;
+        this.identifierChangeRequestSearchService = identifierChangeRequestSearchService;
     }
 
 
@@ -71,7 +81,30 @@ public class UserController {
                                                  @RequestParam(name = "page", defaultValue = "0") Integer page,
                                                  @RequestParam(name = "size", defaultValue = "5") Integer size,
                                                  @RequestParam(name = "sort", defaultValue = "[{\"field\":\"username\",\"direction\":\"asc\"}]") String sort) {
-        return ResponseEntity.ok(userSearchServiceImpl.search(userSearchDTO, page, size, sort));
+        return ResponseEntity.ok(userSearchService.search(userSearchDTO, page, size, sort));
+    }
+
+    @PostMapping("/approveRequest")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> approveRequest(@RequestParam("id") Long id, Principal principal) {
+        identifierChangeService.approveRequest(id, principal.getName());
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/rejectRequest")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Void> rejectRequest(@RequestParam("id") Long id, @RequestBody ApproveRequestDTO dto, Principal principal) {
+        identifierChangeService.rejectRequest(id, principal.getName(), dto.getReviewComment());
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/searchRequests")
+    @PreAuthorize("hasRole('ADMIN')")
+    public Page<IdentifierChangeRequest> searchRequests(@Valid @RequestBody IdentifierChangeRequestSearchDTO dto,
+                                                        @RequestParam(defaultValue = "0") Integer page,
+                                                        @RequestParam(defaultValue = "20") Integer size,
+                                                        @RequestParam(defaultValue = "[]") String sort) {
+        return identifierChangeRequestSearchService.search(dto, page, size, sort);
     }
 
 }

@@ -1,4 +1,4 @@
-package learning.assignment_insurance.dto;
+package learning.assignment_insurance.dto.user;
 
 import jakarta.validation.constraints.NotBlank;
 

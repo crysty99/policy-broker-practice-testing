@@ -10,7 +10,7 @@ import lombok.Data;
 import java.util.Set;
 
 @Entity
-@Table(name="Clients")
+@Table(name="clients")
 @Data
 public class Client {
 
@@ -26,11 +26,8 @@ public class Client {
     @Size(min = 2, max = 200, message = "Name must be between 2 and 200 characters")
     private String name;
 
-    @Column(unique = true)
-    private String cnp;
-
-    @Column(unique = true)
-    private String cui;
+    @Column(unique = true, nullable = false)
+    private String identificationNumber; // cnp/cui
 
     @Column
     @Email
