@@ -7,6 +7,7 @@ import learning.assignment_insurance.model.embeddable.Address;
 import learning.assignment_insurance.util.ClientType;
 import lombok.Data;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -40,8 +41,8 @@ public class Client {
     @Embedded
     private Address address;
 
-    @OneToMany(mappedBy = "owner", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    private Set<Building> buildings;
+//    @OneToMany(mappedBy = "owner", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+//    private Set<Building> buildings = new HashSet<>();
 
 //    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
 //    @JoinColumn(name = "policiesId")

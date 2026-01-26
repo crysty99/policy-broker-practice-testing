@@ -28,7 +28,7 @@ public class BuildingController {
         this.buildingSearchServiceImpl = buildingSearchServiceImpl;
     }
 
-    @PutMapping("/updateBuilding")
+    @PatchMapping("/updateBuilding")
     public ResponseEntity<Building> updateBuilding(@RequestParam("id") Long userId, @Valid @RequestBody BuildingDTO buildingDTO) {
         return ResponseEntity.ok(buildingServiceImpl.updateBuilding(userId, buildingDTO));
     }
