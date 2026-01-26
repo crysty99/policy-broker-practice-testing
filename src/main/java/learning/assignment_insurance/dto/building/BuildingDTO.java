@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 @Data
 public class BuildingDTO {
 
+    private Long cityId;
     private Address address;
     private Integer constructionYear;
     private BuildingType buildingType;

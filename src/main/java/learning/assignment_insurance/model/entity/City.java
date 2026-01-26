@@ -23,6 +23,6 @@ public class City {
     @JoinColumn(name = "county_id", nullable = false)
     private County county;
 
-    @OneToMany(mappedBy = "city", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Building> buildings;
+//    @OneToMany(mappedBy = "city", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+//    private Set<Building> buildings;
 }
