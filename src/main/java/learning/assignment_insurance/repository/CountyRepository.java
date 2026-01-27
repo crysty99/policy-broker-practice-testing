@@ -14,4 +14,5 @@ public interface CountyRepository extends JpaRepository<County, Long>, JpaSpecif
     boolean existsByNameIgnoreCaseAndCountryId(String name, Long countryId);
 
     Optional<County> findByNameIgnoreCaseAndCountryId(String countyName, Long id);
+    List<County> findByCountryIdOrderByNameAsc(Long countryId);
 }
