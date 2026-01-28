@@ -1,4 +1,4 @@
-package util.builders;
+package learning.assignment_insurance.util.builders;
 
 import learning.assignment_insurance.dto.building.BuildingUpdateDTO;
 import learning.assignment_insurance.model.embeddable.Address;

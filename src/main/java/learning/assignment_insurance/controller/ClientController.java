@@ -1,7 +1,7 @@
 package learning.assignment_insurance.controller;
 
 import jakarta.validation.Valid;
-import learning.assignment_insurance.dto.client.ClientDTO;
+import learning.assignment_insurance.dto.client.ClientCreateDTO;
 import learning.assignment_insurance.dto.client.ClientSearchDTO;
 import learning.assignment_insurance.dto.client.ClientUpdateDTO;
 import learning.assignment_insurance.dto.client.ClientUpdateResultDTO;
@@ -42,8 +42,8 @@ public class ClientController {
     }
 
     @PostMapping("/createClient")
-    public ResponseEntity<Object> createClient(@Valid @RequestBody ClientDTO clientDTO) {
-        return ResponseEntity.ok(clientServiceImpl.createClient(clientDTO));
+    public ResponseEntity<Object> createClient(@Valid @RequestBody ClientCreateDTO clientCreateDTO) {
+        return ResponseEntity.ok(clientServiceImpl.createClient(clientCreateDTO));
     }
 
     @DeleteMapping("/deleteClient")
