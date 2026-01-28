@@ -1,7 +1,8 @@
 package learning.assignment_insurance.service.client;
 
+import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
-import learning.assignment_insurance.dto.client.ClientDTO;
+import learning.assignment_insurance.dto.client.ClientCreateDTO;
 import learning.assignment_insurance.dto.client.ClientUpdateDTO;
 import learning.assignment_insurance.dto.client.ClientUpdateResultDTO;
 import learning.assignment_insurance.dto.client.IdentifierChangeRequestDTO;
@@ -33,7 +34,7 @@ public class ClientServiceImpl implements ClientService {
     public ClientUpdateResultDTO updateClient(Long id, ClientUpdateDTO dto, String actor) {
         Client client = getClientById(id);
 
-        if (dto.getName() != null) client.setName(dto.getName());
+        if (dto.getName() != null && !dto.getName().isBlank()) client.setName(dto.getName());
         if (dto.getContactEmail() != null) client.setContactEmail(dto.getContactEmail());
         if (dto.getPhoneNumber() != null) client.setPhoneNumber(dto.getPhoneNumber());
         if (dto.getAddress() != null) client.setAddress(dto.getAddress());
@@ -44,6 +45,10 @@ public class ClientServiceImpl implements ClientService {
         boolean typeProvided = dto.getType() != null;
         boolean idProvided = dto.getIdentificationNumber() != null && !dto.getIdentificationNumber().isBlank();
 
+        if (idProvided && !client.getIdentificationNumber().equals(dto.getIdentificationNumber()) && clientRepository.existsByIdentificationNumber(dto.getIdentificationNumber())) {
+            throw new EntityExistsException("Client already exists: " + dto.getIdentificationNumber());
+        }
+
         if (typeProvided && !idProvided) {
             throw new IllegalArgumentException("If 'type' is provided, 'identificationNumber' must also be provided.");
         }
@@ -51,12 +56,11 @@ public class ClientServiceImpl implements ClientService {
         if (idProvided) {
             ClientType effectiveType = typeProvided ? dto.getType() : client.getType();
 
-            identifierChangeServiceImpl.validateIdentity(effectiveType, dto.getIdentificationNumber());
-
             boolean sameType = (effectiveType == client.getType());
             boolean sameId = dto.getIdentificationNumber().equals(client.getIdentificationNumber());
             if (!(sameType && sameId)) {
 
+                identifierChangeServiceImpl.validateIdentity(effectiveType, dto.getIdentificationNumber());
                 IdentifierChangeRequest req = identifierChangeServiceImpl.requestChange(
                         new IdentifierChangeRequestDTO(id,
                                 effectiveType,
@@ -75,14 +79,15 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Transactional
-    public Client createClient(ClientDTO clientDTO) {
+    public Client createClient(ClientCreateDTO clientCreateDTO) {
+        if (clientRepository.existsByIdentificationNumber(clientCreateDTO.getIdentificationNumber())) throw new EntityExistsException("Client already exists: " + clientCreateDTO.getIdentificationNumber());
         Client client = new Client();
-        client.setType(clientDTO.getType());
-        client.setName(clientDTO.getName());
-        client.setIdentificationNumber(clientDTO.getIdentificationNumber());
-        client.setContactEmail(clientDTO.getContactEmail());
-        client.setPhoneNumber(clientDTO.getPhoneNumber());
-        client.setAddress(clientDTO.getAddress());
+        client.setType(clientCreateDTO.getType());
+        client.setName(clientCreateDTO.getName());
+        client.setIdentificationNumber(clientCreateDTO.getIdentificationNumber());
+        client.setContactEmail(clientCreateDTO.getContactEmail());
+        client.setPhoneNumber(clientCreateDTO.getPhoneNumber());
+        client.setAddress(clientCreateDTO.getAddress());
         return clientRepository.save(client);
     }
 

@@ -8,13 +8,17 @@ import learning.assignment_insurance.util.ClientType;
 import lombok.Data;
 
 @Data
-public class ClientDTO{
+public class ClientCreateDTO {
+
+    @NotBlank
     private String identificationNumber;
 
     @NotNull
     private ClientType type;
+
     @NotBlank
     private String name;
+
     @Email
     private String contactEmail;
 

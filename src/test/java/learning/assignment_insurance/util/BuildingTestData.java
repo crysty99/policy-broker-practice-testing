@@ -1,4 +1,4 @@
-package util;
+package learning.assignment_insurance.util;
 
 import learning.assignment_insurance.dto.building.BuildingCreateDTO;
 import learning.assignment_insurance.dto.building.BuildingUpdateDTO;

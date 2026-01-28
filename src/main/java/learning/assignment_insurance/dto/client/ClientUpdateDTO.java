@@ -9,13 +9,15 @@ import lombok.Data;
 
 @Data
 public class ClientUpdateDTO {
+
     private String identificationNumber;
+
     private String identificationChangeReason;
 
-    @NotNull
     private ClientType type;
-    @NotBlank
+
     private String name;
+
     @Email
     private String contactEmail;
 

@@ -5,7 +5,7 @@ import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import learning.assignment_insurance.dto.building.BuildingCreateDTO;
 import org.junit.jupiter.api.Test;
-import util.BuildingTestData;
+import learning.assignment_insurance.util.BuildingTestData;
 
 import java.math.BigDecimal;
 import java.util.Set;

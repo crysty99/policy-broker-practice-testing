@@ -16,8 +16,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import util.BuildingTestData;
-import util.builders.BuildingUpdateDTOBuilder;
+import learning.assignment_insurance.util.BuildingTestData;
+import learning.assignment_insurance.util.builders.BuildingUpdateDTOBuilder;
 
 import java.math.BigDecimal;
 import java.util.Optional;
