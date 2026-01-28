@@ -19,12 +19,12 @@ public class BuildingServiceImpl implements BuildingService {
     private final BuildingRepository buildingRepository;
     private final ClientServiceImpl clientService;
     private final CityRepository cityRepository;
-    
+
     @Autowired
     public BuildingServiceImpl(BuildingRepository buildingRepository, ClientServiceImpl clientService, CityRepository cityRepository) {
         this.buildingRepository = buildingRepository;
-        this.clientService = clientService;
         this.cityRepository = cityRepository;
+        this.clientService = clientService;
     }
 
     public Building getBuildingById(Long id) {

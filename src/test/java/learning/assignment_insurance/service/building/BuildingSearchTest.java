@@ -6,7 +6,6 @@ import learning.assignment_insurance.model.embeddable.Address;
 import learning.assignment_insurance.model.entity.*;
 import learning.assignment_insurance.repository.BuildingRepository;
 import learning.assignment_insurance.util.BuildingType;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -25,7 +24,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(org.mockito.junit.jupiter.MockitoExtension.class)
-class BuildingSearchServiceImplTest {
+class BuildingSearchTest {
 
     @Mock
     private BuildingRepository buildingRepository;
@@ -98,7 +97,7 @@ class BuildingSearchServiceImplTest {
         assertEquals(1, result.getTotalElements());
         assertEquals(1, result.getContent().size());
 
-        BuildingViewDTO view = result.getContent().getFirst();
+        BuildingViewDTO view = result.getContent().get(0);
         assertEquals(100L, view.getId());
         assertEquals("Street Test", view.getStreet());
         assertEquals("10", view.getNumber());
