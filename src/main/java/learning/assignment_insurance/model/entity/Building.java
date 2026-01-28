@@ -37,6 +37,7 @@ public class Building {
     private Integer constructionYear;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private BuildingType buildingType;
 
     @Column
@@ -45,7 +46,7 @@ public class Building {
     private Integer numberOfFloors;
 
     @Column
-    @DecimalMin(value = "0.0", inclusive = false, message = "Surface area must be greater than 0")
+    @DecimalMin(value = "0.0", message = "Surface area must be greater than 0")
     private Double surfaceArea;
 
     @Column(precision = 19, scale = 2)

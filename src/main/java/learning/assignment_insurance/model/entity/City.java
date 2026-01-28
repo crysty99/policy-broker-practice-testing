@@ -15,7 +15,7 @@ public class City {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @Column(unique = true, nullable = false)
+    @Column(nullable = false)
     @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters")
     private String name;
 

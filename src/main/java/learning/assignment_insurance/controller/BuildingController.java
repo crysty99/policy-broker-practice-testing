@@ -1,8 +1,9 @@
 package learning.assignment_insurance.controller;
 
 import jakarta.validation.Valid;
-import learning.assignment_insurance.dto.building.BuildingDTO;
+import learning.assignment_insurance.dto.building.BuildingCreateDTO;
 import learning.assignment_insurance.dto.building.BuildingSearchDTO;
+import learning.assignment_insurance.dto.building.BuildingUpdateDTO;
 import learning.assignment_insurance.dto.building.BuildingViewDTO;
 import learning.assignment_insurance.model.entity.Building;
 import learning.assignment_insurance.service.building.BuildingSearchServiceImpl;
@@ -29,8 +30,8 @@ public class BuildingController {
     }
 
     @PatchMapping("/updateBuilding")
-    public ResponseEntity<Building> updateBuilding(@RequestParam("id") Long userId, @Valid @RequestBody BuildingDTO buildingDTO) {
-        return ResponseEntity.ok(buildingServiceImpl.updateBuilding(userId, buildingDTO));
+    public ResponseEntity<Building> updateBuilding(@RequestParam("id") Long userId, @Valid @RequestBody BuildingUpdateDTO buildingUpdateDTO) {
+        return ResponseEntity.ok(buildingServiceImpl.updateBuilding(userId, buildingUpdateDTO));
     }
     
     @GetMapping("/getBuildingById")
@@ -39,8 +40,8 @@ public class BuildingController {
     }
 
     @PostMapping("/createBuilding")
-    public ResponseEntity<Object> createBuilding(@RequestParam("clientId") Long clientId, @Valid @RequestBody BuildingDTO buildingDTO) {
-        return ResponseEntity.ok(buildingServiceImpl.createBuilding(clientId, buildingDTO));
+    public ResponseEntity<Object> createBuilding(@RequestParam("clientId") Long clientId, @Valid @RequestBody BuildingCreateDTO buildingCreateDTO) {
+        return ResponseEntity.ok(buildingServiceImpl.createBuilding(clientId, buildingCreateDTO));
     }
 
     @DeleteMapping("/deleteBuilding")
