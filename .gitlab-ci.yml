@@ -1,12 +1,17 @@
 stages:
   - test
   - build
-  - docker
+  - image
+
+default:
+  tags:
+    - k3s
+    - jan26
 
 variables:
-  JAVA_VERSION: "21"
   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
-  MAVEN_CLI_OPTS: "-B -DskipTests=false"
+  MAVEN_CLI_OPTS: "-B -Dstyle.color=always"
+  IMAGE_TAG: "${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}"
 
 cache:
   key: "${CI_PROJECT_NAME}"
@@ -27,7 +32,7 @@ build_jar:
   stage: build
   image: maven:3.9-eclipse-temurin-21
   script:
-    - mvn -B -DskipTests package
+    - mvn $MAVEN_CLI_OPTS -DskipTests package
   artifacts:
     paths:
       - target/*.jar
@@ -35,22 +40,43 @@ build_jar:
   rules:
     - if: $CI_COMMIT_BRANCH
 
-docker_build_push:
-  stage: docker
-  image: docker:27
-  services:
-    - name: docker:27-dind
-      command: ["--tls=false"]
-  variables:
-    DOCKER_HOST: "tcp://docker:2375"
-    DOCKER_TLS_CERTDIR: ""
-    IMAGE_TAG: "${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}"
-  dependencies:
-    - build_jar
+build_push_image:
+  stage: image
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
   script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
-    - docker build -t "$CI_REGISTRY_IMAGE:$IMAGE_TAG" -t "$CI_REGISTRY_IMAGE:latest" .
-    - docker push "$CI_REGISTRY_IMAGE:$IMAGE_TAG"
-    - docker push "$CI_REGISTRY_IMAGE:latest"
+    # Docker auth GitLab Container Registry
+    - mkdir -p /kaniko/.docker
+    - |
+      cat > /kaniko/.docker/config.json <<EOF
+      {
+        "auths": {
+          "${CI_REGISTRY}": {
+            "username": "${CI_REGISTRY_USER}",
+            "password": "${CI_REGISTRY_PASSWORD}"
+          }
+        }
+      }
+      EOF
+
+    # Build + Push (no Docker daemon)
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
+      --destination "${CI_REGISTRY_IMAGE}:${IMAGE_TAG}"
+      --cache=true
+      --cache-repo "${CI_REGISTRY_IMAGE}/cache"
+
+    # Push "latest" on main
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "main" ]; then
+        /kaniko/executor \
+          --context "${CI_PROJECT_DIR}" \
+          --dockerfile "${CI_PROJECT_DIR}/Dockerfile" \
+          --destination "${CI_REGISTRY_IMAGE}:latest" \
+          --cache=true \
+          --cache-repo "${CI_REGISTRY_IMAGE}/cache"
+      fi
   rules:
     - if: $CI_COMMIT_BRANCH
