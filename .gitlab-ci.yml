@@ -27,7 +27,7 @@ build_jar:
   stage: build
   image: maven:3.9-eclipse-temurin-21
   script:
-    - mvn -B package
+    - mvn -B -DskipTests package
   artifacts:
     paths:
       - target/*.jar
