@@ -1,15 +1,13 @@
-package learning.assignment_insurance.model.entity;
+package learning.assignment_insurance.model.entity.geography;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
-import java.util.Set;
-
 @Entity
-@Table(name="counties")
+@Table(name="cities")
 @Data
-public class County {
+public class City {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -20,9 +18,9 @@ public class County {
     private String name;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "country_id", nullable = false)
-    private Country country;
+    @JoinColumn(name = "county_id", nullable = false)
+    private County county;
 
-//    @OneToMany(mappedBy = "county", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-//    private Set<City> cities;
+//    @OneToMany(mappedBy = "city", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+//    private Set<Building> buildings;
 }

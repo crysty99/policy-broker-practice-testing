@@ -4,10 +4,11 @@ import jakarta.persistence.EntityNotFoundException;
 import learning.assignment_insurance.dto.building.BuildingCreateDTO;
 import learning.assignment_insurance.dto.building.BuildingUpdateDTO;
 import learning.assignment_insurance.model.entity.Building;
-import learning.assignment_insurance.model.entity.City;
+import learning.assignment_insurance.model.entity.geography.City;
 import learning.assignment_insurance.model.entity.Client;
 import learning.assignment_insurance.repository.BuildingRepository;
 import learning.assignment_insurance.repository.CityRepository;
+import learning.assignment_insurance.service.client.ClientService;
 import learning.assignment_insurance.service.client.ClientServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class BuildingServiceImpl implements BuildingService {
 
     private final BuildingRepository buildingRepository;
-    private final ClientServiceImpl clientService;
+    private final ClientService clientService;
     private final CityRepository cityRepository;
 
     @Autowired

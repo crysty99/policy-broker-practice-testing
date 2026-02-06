@@ -8,7 +8,7 @@ import learning.assignment_insurance.dto.user.UserAuthDTO;
 import learning.assignment_insurance.dto.user.UserDTO;
 import learning.assignment_insurance.dto.user.UserSearchDTO;
 import learning.assignment_insurance.model.entity.IdentifierChangeRequest;
-import learning.assignment_insurance.model.entity.User;
+import learning.assignment_insurance.model.entity.user.User;
 import learning.assignment_insurance.service.client.IdentifierChangeRequestSearchServiceImpl;
 import learning.assignment_insurance.service.client.IdentifierChangeServiceImpl;
 import learning.assignment_insurance.service.user.UserAuthServiceImpl;

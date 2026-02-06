@@ -1,8 +1,8 @@
 package learning.assignment_insurance.service.geography;
 
-import learning.assignment_insurance.model.entity.City;
-import learning.assignment_insurance.model.entity.County;
-import learning.assignment_insurance.model.entity.Country;
+import learning.assignment_insurance.model.entity.geography.City;
+import learning.assignment_insurance.model.entity.geography.County;
+import learning.assignment_insurance.model.entity.geography.Country;
 import learning.assignment_insurance.repository.CityRepository;
 import learning.assignment_insurance.repository.CountyRepository;
 import learning.assignment_insurance.repository.CountryRepository;

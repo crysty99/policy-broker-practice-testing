@@ -1,7 +1,7 @@
 package learning.assignment_insurance.service.user;
 
 import learning.assignment_insurance.dto.user.UserAuthDTO;
-import learning.assignment_insurance.model.entity.User;
+import learning.assignment_insurance.model.entity.user.User;
 import learning.assignment_insurance.repository.UserRepository;
 import learning.assignment_insurance.util.Roles;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,8 +26,9 @@ import java.time.Instant;
 import java.util.Optional;
 
 @Service
-public class UserAuthServiceImpl extends UserServiceImpl implements UserDetailsService {
+public class UserAuthServiceImpl implements UserDetailsService {
 
+    public static final String ADMIN = "admin";
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
@@ -35,7 +36,6 @@ public class UserAuthServiceImpl extends UserServiceImpl implements UserDetailsS
 
     @Autowired
     public UserAuthServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager, JwtEncoder jwtEncoder) {
-        super(userRepository);
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
@@ -45,22 +45,24 @@ public class UserAuthServiceImpl extends UserServiceImpl implements UserDetailsS
     @EventListener(ApplicationReadyEvent.class)
     @Transactional
     public void onReady() {
-        if (userRepository.existsUserByUsername("admin")) return;
+        if (userRepository.existsUserByUsername(ADMIN)) return;
 
         User admin = new User();
-        admin.setUsername("admin");
-        admin.setPassword(passwordEncoder.encode("admin")); // TODO: hide
+        admin.setUsername(ADMIN);
+        admin.setPassword(passwordEncoder.encode(ADMIN)); // TODO: hide
         admin.getRoles().add(Roles.ROLE_ADMIN);
 
         userRepository.save(admin);
     }
 
+    @Deprecated
     @Transactional
     public User registerUser(UserAuthDTO userAuthDTO) {
         User user = new User();
         user.setUsername(userAuthDTO.username);
         user.setPassword(passwordEncoder.encode(userAuthDTO.password));
         user.getRoles().add(Roles.ROLE_BROKER);
+
         return userRepository.save(user);
     }
 

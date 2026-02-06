@@ -123,6 +123,7 @@ public class IdentifierChangeServiceImpl implements IdentifierChangeService {
         identifierChangeRequestRepository.save(req);
     }
 
+    @Override
     public void validateIdentity(ClientType type, String id) {
         if (type == null) throw new IllegalArgumentException("Client type is required");
         if (id == null || id.isBlank()) throw new IllegalArgumentException("Identification number is required");

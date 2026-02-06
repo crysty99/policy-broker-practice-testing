@@ -1,10 +1,8 @@
-package learning.assignment_insurance.model.entity;
+package learning.assignment_insurance.model.entity.geography;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
-
-import java.util.Set;
 
 @Entity
 @Table(name="countries")

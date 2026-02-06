@@ -18,18 +18,20 @@ import org.springframework.transaction.annotation.Transactional;
 public class ClientServiceImpl implements ClientService {
 
     private final ClientRepository clientRepository;
-    private final IdentifierChangeServiceImpl identifierChangeServiceImpl;
+    private final IdentifierChangeService identifierChangeService;
 
     @Autowired
-    public ClientServiceImpl(ClientRepository clientRepository, IdentifierChangeServiceImpl identifierChangeServiceImpl) {
+    public ClientServiceImpl(ClientRepository clientRepository, IdentifierChangeServiceImpl identifierChangeService) {
         this.clientRepository = clientRepository;
-        this.identifierChangeServiceImpl = identifierChangeServiceImpl;
+        this.identifierChangeService = identifierChangeService;
     }
 
+    @Override
     public Client getClientById(Long id) {
         return clientRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Client not found: " + id));
     }
 
+    @Override
     @Transactional
     public ClientUpdateResultDTO updateClient(Long id, ClientUpdateDTO dto, String actor) {
         Client client = getClientById(id);
@@ -60,8 +62,8 @@ public class ClientServiceImpl implements ClientService {
             boolean sameId = dto.getIdentificationNumber().equals(client.getIdentificationNumber());
             if (!(sameType && sameId)) {
 
-                identifierChangeServiceImpl.validateIdentity(effectiveType, dto.getIdentificationNumber());
-                IdentifierChangeRequest req = identifierChangeServiceImpl.requestChange(
+                identifierChangeService.validateIdentity(effectiveType, dto.getIdentificationNumber());
+                IdentifierChangeRequest req = identifierChangeService.requestChange(
                         new IdentifierChangeRequestDTO(id,
                                 effectiveType,
                                 dto.getIdentificationNumber(),
@@ -78,6 +80,7 @@ public class ClientServiceImpl implements ClientService {
         return new ClientUpdateResultDTO(client, requested, reqId);
     }
 
+    @Override
     @Transactional
     public Client createClient(ClientCreateDTO clientCreateDTO) {
         if (clientRepository.existsByIdentificationNumber(clientCreateDTO.getIdentificationNumber())) throw new EntityExistsException("Client already exists: " + clientCreateDTO.getIdentificationNumber());
@@ -91,6 +94,7 @@ public class ClientServiceImpl implements ClientService {
         return clientRepository.save(client);
     }
 
+    @Override
     public boolean deleteClient(Long id) {
         if (clientRepository.existsById(id)) {
             clientRepository.deleteById(id);

@@ -1,10 +1,11 @@
-package learning.assignment_insurance.model.entity;
+package learning.assignment_insurance.model.entity.user;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 import learning.assignment_insurance.util.Roles;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -15,8 +16,8 @@ import java.util.Set;
 
 @Entity
 @Table(name="users")
-@Data
-public class User implements UserDetails {
+@Getter @Setter
+public class User extends Broker implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
