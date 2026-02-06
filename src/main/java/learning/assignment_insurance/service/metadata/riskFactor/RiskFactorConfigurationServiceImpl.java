@@ -6,6 +6,7 @@ import learning.assignment_insurance.dto.metadata.riskFactor.RiskFactorConfigura
 import learning.assignment_insurance.dto.metadata.riskFactor.RiskFactorConfigurationViewDTO;
 import learning.assignment_insurance.model.entity.metadata.RiskFactorConfiguration;
 import learning.assignment_insurance.repository.RiskFactorConfigurationRepository;
+import learning.assignment_insurance.util.BuildingType;
 import learning.assignment_insurance.util.RiskLevel;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,14 +57,30 @@ public class RiskFactorConfigurationServiceImpl implements RiskFactorConfigurati
         RiskFactorConfiguration r = getConfiguration(id);
 
         RiskLevel newLevel = dto.getLevel() != null ? dto.getLevel() : r.getLevel();
-        Long newRefId = dto.getReferenceId() != null ? dto.getReferenceId() : r.getReferenceId();
-        var newType = dto.getBuildingType() != null ? dto.getBuildingType() : r.getBuildingType();
 
-        validateLevelCombination(newLevel, newRefId, newType);
+        if (newLevel == RiskLevel.BUILDING_TYPE) {
+            // buildingType required, referenceId must be null
+            BuildingType newType = dto.getBuildingType() != null
+                    ? dto.getBuildingType()
+                    : r.getBuildingType();
 
-        r.setLevel(newLevel);
-        r.setReferenceId(newRefId);
-        r.setBuildingType(newType);
+            validateLevelCombination(RiskLevel.BUILDING_TYPE, null, newType);
+
+            r.setLevel(RiskLevel.BUILDING_TYPE);
+            r.setBuildingType(newType);
+            r.setReferenceId(null);
+        } else {
+            // referenceId required, buildingType MUST be null
+            Long newRefId = dto.getReferenceId() != null
+                    ? dto.getReferenceId()
+                    : r.getReferenceId();
+
+            validateLevelCombination(newLevel, newRefId, null);
+
+            r.setLevel(newLevel);
+            r.setReferenceId(newRefId);
+            r.setBuildingType(null);
+        }
 
         if (dto.getAdjustmentPercentage() != null) {
             r.setAdjustmentPercentage(dto.getAdjustmentPercentage());
@@ -83,7 +100,7 @@ public class RiskFactorConfigurationServiceImpl implements RiskFactorConfigurati
         return mapToView(riskRepository.save(r));
     }
 
-    private void validateLevelCombination(RiskLevel level, Long referenceId, learning.assignment_insurance.util.BuildingType buildingType) {
+    private void validateLevelCombination(RiskLevel level, Long referenceId, BuildingType buildingType) {
         if (level == RiskLevel.BUILDING_TYPE) {
             if (buildingType == null) {
                 throw new IllegalArgumentException("buildingType is required for BUILDING_TYPE level");
