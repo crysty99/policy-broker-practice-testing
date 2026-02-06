@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import learning.assignment_insurance.model.embeddable.Address;
 import learning.assignment_insurance.model.embeddable.RiskIndicators;
+import learning.assignment_insurance.model.entity.geography.City;
 import learning.assignment_insurance.util.BuildingType;
 import lombok.Data;
 

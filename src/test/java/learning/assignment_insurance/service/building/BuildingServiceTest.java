@@ -4,7 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import learning.assignment_insurance.dto.building.BuildingCreateDTO;
 import learning.assignment_insurance.dto.building.BuildingUpdateDTO;
 import learning.assignment_insurance.model.entity.Building;
-import learning.assignment_insurance.model.entity.City;
+import learning.assignment_insurance.model.entity.geography.City;
 import learning.assignment_insurance.model.entity.Client;
 import learning.assignment_insurance.repository.BuildingRepository;
 import learning.assignment_insurance.repository.CityRepository;

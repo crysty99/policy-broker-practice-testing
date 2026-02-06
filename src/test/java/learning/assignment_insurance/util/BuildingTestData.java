@@ -5,9 +5,8 @@ import learning.assignment_insurance.dto.building.BuildingUpdateDTO;
 import learning.assignment_insurance.model.embeddable.Address;
 import learning.assignment_insurance.model.embeddable.RiskIndicators;
 import learning.assignment_insurance.model.entity.Building;
-import learning.assignment_insurance.model.entity.City;
+import learning.assignment_insurance.model.entity.geography.City;
 import learning.assignment_insurance.model.entity.Client;
-import learning.assignment_insurance.util.BuildingType;
 
 import java.math.BigDecimal;
 

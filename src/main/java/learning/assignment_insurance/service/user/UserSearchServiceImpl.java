@@ -2,7 +2,7 @@ package learning.assignment_insurance.service.user;
 
 import jakarta.persistence.criteria.Predicate;
 import learning.assignment_insurance.dto.user.UserSearchDTO;
-import learning.assignment_insurance.model.entity.User;
+import learning.assignment_insurance.model.entity.user.User;
 import learning.assignment_insurance.repository.UserRepository;
 import learning.assignment_insurance.service.SearchService;
 import learning.assignment_insurance.util.SearchUtil;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
-
+@Deprecated
 @Service
 public class UserSearchServiceImpl extends UserServiceImpl implements SearchService<UserSearchDTO> {
 
