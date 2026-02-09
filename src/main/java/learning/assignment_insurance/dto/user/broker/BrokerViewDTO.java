@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 
 import java.math.BigDecimal;
-
+@Deprecated
 @Data
 @AllArgsConstructor
 public class BrokerViewDTO {

@@ -7,7 +7,7 @@ import learning.assignment_insurance.util.BrokerStatus;
 import lombok.Data;
 
 import java.math.BigDecimal;
-
+@Deprecated
 @Data
 public class BrokerUpdateDTO {
 

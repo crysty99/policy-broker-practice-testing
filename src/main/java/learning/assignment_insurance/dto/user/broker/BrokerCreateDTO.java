@@ -6,6 +6,7 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 
+@Deprecated
 @Data
 public class BrokerCreateDTO {
 
