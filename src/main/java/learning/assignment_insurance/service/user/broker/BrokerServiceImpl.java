@@ -2,12 +2,16 @@ package learning.assignment_insurance.service.user.broker;
 
 import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
-import learning.assignment_insurance.dto.user.broker.BrokerCreateDTO;
-import learning.assignment_insurance.dto.user.broker.BrokerUpdateDTO;
-import learning.assignment_insurance.dto.user.broker.BrokerViewDTO;
+//import learning.assignment_insurance.dto.user.broker.BrokerCreateDTO;
+//import learning.assignment_insurance.dto.user.broker.BrokerUpdateDTO;
+//import learning.assignment_insurance.dto.user.broker.BrokerViewDTO;
+import learning.assignment_insurance.generated.model.BrokerCreateDTO;
+import learning.assignment_insurance.generated.model.BrokerStatus;
+import learning.assignment_insurance.generated.model.BrokerUpdateDTO;
+import learning.assignment_insurance.generated.model.BrokerViewDTO;
 import learning.assignment_insurance.model.entity.user.User;
 import learning.assignment_insurance.repository.UserRepository;
-import learning.assignment_insurance.util.BrokerStatus;
+//import learning.assignment_insurance.util.BrokerStatus;
 import learning.assignment_insurance.util.Roles;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -41,21 +45,21 @@ public class BrokerServiceImpl implements BrokerService {
             throw new EntityExistsException("Broker code already exists: " + dto.getBrokerCode());
         }
 
-        User u = new User();
-        u.setUsername(dto.getUsername());
-        u.setPassword(passwordEncoder.encode(dto.getPassword()));
-        u.setEmail(dto.getEmail());
+        User user = new User();
+        user.setUsername(dto.getUsername());
+        user.setPassword(passwordEncoder.encode(dto.getPassword()));
+        user.setEmail(dto.getEmail());
 
-        if (u.getRoles() == null) u.setRoles(new HashSet<>());
-        u.getRoles().add(Roles.ROLE_BROKER);
+        if (user.getRoles() == null) user.setRoles(new HashSet<>());
+        user.getRoles().add(Roles.ROLE_BROKER);
 
-        u.setBrokerCode(dto.getBrokerCode());
-        u.setBrokerName(dto.getBrokerName());
-        u.setBrokerPhone(dto.getBrokerPhone());
-        u.setBrokerStatus(dto.getBrokerStatus());
-        u.setBrokerCommissionPercentage(dto.getBrokerCommissionPercentage());
+        user.setBrokerCode(dto.getBrokerCode());
+        user.setBrokerName(dto.getBrokerName());
+        user.setBrokerPhone(dto.getBrokerPhone());
+        user.setBrokerStatus(dto.getBrokerStatus());
+        user.setBrokerCommissionPercentage(dto.getBrokerCommissionPercentage());
 
-        return mapToView(userRepository.save(u));
+        return mapToView(userRepository.save(user));
     }
 
     @Override
@@ -63,22 +67,22 @@ public class BrokerServiceImpl implements BrokerService {
     public BrokerViewDTO updateBroker(Long brokerUserId, BrokerUpdateDTO dto) {
         User broker = getBroker(brokerUserId);
 
-        if (dto.getEmail() != null && !dto.getEmail().equals(broker.getEmail())
-                && userRepository.existsByEmail(dto.getEmail())) {
-            throw new EntityExistsException("Email already exists: " + dto.getEmail());
+        if (dto.getEmail().isPresent() && !dto.getEmail().get().equals(broker.getEmail())
+                && userRepository.existsByEmail(dto.getEmail().get())) {
+            throw new EntityExistsException("Email already exists: " + dto.getEmail().get());
         }
 
-        if (dto.getBrokerName() != null && !dto.getBrokerName().isBlank()) {
-            broker.setBrokerName(dto.getBrokerName());
+        if (dto.getBrokerName().isPresent()) {
+            broker.setBrokerName(dto.getBrokerName().get());
         }
-        if (dto.getBrokerPhone() != null) {
-            broker.setBrokerPhone(dto.getBrokerPhone());
+        if (dto.getBrokerPhone().isPresent()) {
+            broker.setBrokerPhone(dto.getBrokerPhone().get());
         }
-        if (dto.getEmail() != null) {
-            broker.setEmail(dto.getEmail());
+        if (dto.getEmail().isPresent()) {
+            broker.setEmail(dto.getEmail().get());
         }
-        if (dto.getBrokerCommissionPercentage() != null) {
-            broker.setBrokerCommissionPercentage(dto.getBrokerCommissionPercentage());
+        if (dto.getBrokerCommissionPercentage().isPresent()) {
+            broker.setBrokerCommissionPercentage(dto.getBrokerCommissionPercentage().get());
         }
         if (dto.getBrokerStatus() != null) {
             broker.setBrokerStatus(dto.getBrokerStatus());
@@ -89,7 +93,7 @@ public class BrokerServiceImpl implements BrokerService {
 
     @Override
     @Transactional
-    public BrokerViewDTO setBrokerStatus(Long brokerUserId, boolean active) {
+    public BrokerViewDTO setBrokerStatus(Long brokerUserId, Boolean active) {
         User broker = getBroker(brokerUserId);
         broker.setBrokerStatus(active ? BrokerStatus.ACTIVE : BrokerStatus.INACTIVE);
         return mapToView(userRepository.save(broker));
@@ -115,15 +119,14 @@ public class BrokerServiceImpl implements BrokerService {
 
     @Override
     public BrokerViewDTO mapToView(User u) {
-        return new BrokerViewDTO(
-                u.getId(),
-                u.getUsername(),
-                u.getEmail(),
-                u.getBrokerCode(),
-                u.getBrokerName(),
-                u.getBrokerPhone(),
-                u.getBrokerStatus(),
-                u.getBrokerCommissionPercentage()
-        );
+        return new BrokerViewDTO()
+                .id(u.getId())
+                .username(u.getUsername())
+                .email(u.getEmail())
+                .brokerCode(u.getBrokerCode())
+                .brokerName(u.getBrokerName())
+                .brokerPhone(u.getBrokerPhone())
+                .brokerStatus(u.getBrokerStatus())
+                .brokerCommissionPercentage(u.getBrokerCommissionPercentage());
     }
 }

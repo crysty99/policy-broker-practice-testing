@@ -1,10 +1,12 @@
 package learning.assignment_insurance.controller;
 
 import jakarta.validation.Valid;
-import learning.assignment_insurance.dto.user.broker.BrokerCreateDTO;
-import learning.assignment_insurance.dto.user.broker.BrokerSearchDTO;
-import learning.assignment_insurance.dto.user.broker.BrokerUpdateDTO;
-import learning.assignment_insurance.dto.user.broker.BrokerViewDTO;
+//import learning.assignment_insurance.dto.user.broker.BrokerCreateDTO;
+//import learning.assignment_insurance.dto.user.broker.BrokerSearchDTO;
+//import learning.assignment_insurance.dto.user.broker.BrokerUpdateDTO;
+//import learning.assignment_insurance.dto.user.broker.BrokerViewDTO;
+import learning.assignment_insurance.generated.api.BrokerManagementApi;
+import learning.assignment_insurance.generated.model.*;
 import learning.assignment_insurance.service.user.broker.BrokerSearchServiceImpl;
 import learning.assignment_insurance.service.user.broker.BrokerService;
 import org.springframework.data.domain.Page;
@@ -16,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @Validated
 @RestController
 @PreAuthorize("hasRole('ADMIN')")
-public class BrokerManagementController {
+public class BrokerManagementController implements BrokerManagementApi {
 
     private final BrokerService brokerService;
     private final BrokerSearchServiceImpl brokerSearchService;
@@ -26,33 +28,41 @@ public class BrokerManagementController {
         this.brokerSearchService = brokerSearchService;
     }
 
-    @PostMapping("/createBroker")
+    @Override
     public ResponseEntity<BrokerViewDTO> createBroker(@Valid @RequestBody BrokerCreateDTO dto) {
         return ResponseEntity.ok(brokerService.createBroker(dto));
     }
 
-    @PatchMapping("/updateBroker")
+    @Override
     public ResponseEntity<BrokerViewDTO> updateBroker(@RequestParam("id") Long brokerId,
                                                       @Valid @RequestBody BrokerUpdateDTO dto) {
         return ResponseEntity.ok(brokerService.updateBroker(brokerId, dto));
     }
 
-    @PatchMapping("/setBrokerActive")
+    @Override
     public ResponseEntity<BrokerViewDTO> setBrokerActive(@RequestParam("id") Long brokerId,
-                                                         @RequestParam("active") boolean active) {
+                                                         @RequestParam("active") Boolean active) {
         return ResponseEntity.ok(brokerService.setBrokerStatus(brokerId, active));
     }
 
-    @GetMapping("/getBrokerById")
+    @Override
     public ResponseEntity<BrokerViewDTO> getBrokerById(@RequestParam("id") Long brokerId) {
         return ResponseEntity.ok(brokerService.getBrokerView(brokerId));
     }
 
-    @PostMapping("/searchBrokers")
-    public Page<BrokerViewDTO> searchBrokers(@Valid @RequestBody(required = false) BrokerSearchDTO dto,
-                                             @RequestParam(defaultValue = "0") Integer page,
-                                             @RequestParam(defaultValue = "20") Integer size,
-                                             @RequestParam(defaultValue = "[]") String sort) {
-        return brokerSearchService.search(dto, page, size, sort);
+    @Override
+    public ResponseEntity<BrokerViewDTOPage> searchBrokers(Integer page, Integer size, String sort,
+                                                           @Valid @RequestBody(required = false) BrokerSearchDTO dto) {
+        Page<BrokerViewDTO> result = brokerSearchService.search(dto, page, size, sort);
+        return ResponseEntity.ok(toBrokerViewDTOPage(result));
+    }
+
+    private BrokerViewDTOPage toBrokerViewDTOPage(Page<BrokerViewDTO> page) {
+        return new BrokerViewDTOPage()
+                .content(page.getContent())
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .number(page.getNumber())
+                .size(page.getSize());
     }
 }
