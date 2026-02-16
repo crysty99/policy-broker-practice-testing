@@ -2,19 +2,18 @@ package learning.assignment_insurance.service.client;
 
 import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
-import learning.assignment_insurance.dto.client.ClientCreateDTO;
-import learning.assignment_insurance.dto.client.ClientUpdateDTO;
-import learning.assignment_insurance.dto.client.ClientUpdateResultDTO;
+import learning.assignment_insurance.generated.model.*;
 import learning.assignment_insurance.model.entity.Client;
 import learning.assignment_insurance.model.entity.IdentifierChangeRequest;
 import learning.assignment_insurance.repository.ClientRepository;
 import learning.assignment_insurance.util.ClientTestData;
-import learning.assignment_insurance.util.ClientType;
+//import learning.assignment_insurance.util.ClientType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import java.util.Optional;
 
@@ -42,7 +41,7 @@ class ClientServiceTest {
     void getClientById_found_returnsClient() {
         when(clientRepository.findById(10L)).thenReturn(Optional.of(client));
 
-        Client result = clientService.getClientById(10L);
+        Client result = clientService.getClient(10L);
 
         assertSame(client, result);
         verify(clientRepository).findById(10L);
@@ -53,7 +52,7 @@ class ClientServiceTest {
         when(clientRepository.findById(404L)).thenReturn(Optional.empty());
 
         EntityNotFoundException ex = assertThrows(EntityNotFoundException.class,
-                () -> clientService.getClientById(404L));
+                () -> clientService.getClient(404L));
 
         assertTrue(ex.getMessage().contains("Client not found: 404"));
         verify(clientRepository).findById(404L);
@@ -68,8 +67,8 @@ class ClientServiceTest {
         ClientUpdateResultDTO result = clientService.updateClient(10L, dto, "tester");
 
         assertNotNull(result);
-        assertFalse(result.isIdentifierChangeRequested());
-        assertNull(result.getIdentifierChangeRequestId());
+        assertFalse(result.getRequested());
+        assertNull(result.getRequestId());
 
         assertEquals("Updated Name", result.getClient().getName());
         assertEquals("new@test.com", result.getClient().getContactEmail());
@@ -100,8 +99,8 @@ class ClientServiceTest {
 
         ClientUpdateResultDTO result = clientService.updateClient(10L, dto, "tester");
 
-        assertTrue(result.isIdentifierChangeRequested());
-        assertEquals(77L, result.getIdentifierChangeRequestId());
+        assertTrue(result.getRequested());
+        assertEquals(77L, result.getRequestId());
 
         verify(identifierChangeServiceImpl).validateIdentity(ClientType.INDIVIDUAL, "9999999999999");
         verify(identifierChangeServiceImpl).requestChange(any(), eq("tester"));
@@ -125,7 +124,7 @@ class ClientServiceTest {
     @Test
     void updateClient_duplicateIdentificationNumber_throws() {
         ClientUpdateDTO dto = new ClientUpdateDTO();
-        dto.setIdentificationNumber("DUPLICATE");
+        dto.setIdentificationNumber(JsonNullable.of("DUPLICATE"));
 
         when(clientRepository.findById(10L)).thenReturn(Optional.of(client));
         when(clientRepository.existsByIdentificationNumber("DUPLICATE")).thenReturn(true);
@@ -144,7 +143,7 @@ class ClientServiceTest {
         when(clientRepository.existsByIdentificationNumber(dto.getIdentificationNumber())).thenReturn(false);
         when(clientRepository.save(any(Client.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        Client created = clientService.createClient(dto);
+        ClientViewDTO created = clientService.createClient(dto);
 
         assertNotNull(created);
         assertEquals(dto.getType(), created.getType());

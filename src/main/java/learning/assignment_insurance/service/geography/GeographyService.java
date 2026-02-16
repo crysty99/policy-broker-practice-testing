@@ -1,8 +1,11 @@
 package learning.assignment_insurance.service.geography;
 
-import learning.assignment_insurance.dto.geography.CityDTO;
-import learning.assignment_insurance.dto.geography.CountryDTO;
-import learning.assignment_insurance.dto.geography.CountyDTO;
+//import learning.assignment_insurance.dto.geography.CityDTO;
+//import learning.assignment_insurance.dto.geography.CountryDTO;
+//import learning.assignment_insurance.dto.geography.CountyDTO;
+import learning.assignment_insurance.generated.model.CityDTO;
+import learning.assignment_insurance.generated.model.CountryDTO;
+import learning.assignment_insurance.generated.model.CountyDTO;
 import learning.assignment_insurance.repository.CityRepository;
 import learning.assignment_insurance.repository.CountyRepository;
 import learning.assignment_insurance.repository.CountryRepository;

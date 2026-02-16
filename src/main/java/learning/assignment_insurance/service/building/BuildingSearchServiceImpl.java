@@ -3,8 +3,11 @@ package learning.assignment_insurance.service.building;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
-import learning.assignment_insurance.dto.building.BuildingSearchDTO;
-import learning.assignment_insurance.dto.building.BuildingViewDTO;
+//import learning.assignment_insurance.dto.building.BuildingSearchDTO;
+//import learning.assignment_insurance.dto.building.BuildingViewDTO;
+import learning.assignment_insurance.generated.model.BuildingSearchDTO;
+import learning.assignment_insurance.generated.model.BuildingViewDTO;
+import learning.assignment_insurance.generated.model.BuildingViewDTOPage;
 import learning.assignment_insurance.model.entity.Building;
 import learning.assignment_insurance.model.entity.geography.City;
 import learning.assignment_insurance.model.entity.geography.County;
@@ -28,70 +31,19 @@ import java.util.stream.Collectors;
 public class BuildingSearchServiceImpl implements SearchService<BuildingSearchDTO> {
 
     private final BuildingRepository buildingRepository;
+    private final BuildingService buildingService;
 
     @Autowired
-    public BuildingSearchServiceImpl(BuildingRepository buildingRepository) {
+    public BuildingSearchServiceImpl(BuildingRepository buildingRepository, BuildingService buildingService) {
         this.buildingRepository = buildingRepository;
+        this.buildingService = buildingService;
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<BuildingViewDTO> search(BuildingSearchDTO dto, Integer page, Integer size, String sort) {
         var pageReq = new SearchUtil().getPageRequest(page, size, sort);
-        Page<Building> buildings = buildingRepository.findAll(getSpecification(dto), pageReq);
-
-        List<BuildingViewDTO> dtos = buildings.stream().map(building -> {
-            String street = null, number = null, zip = null;
-            if (building.getAddress() != null) {
-                street = building.getAddress().getStreet();
-                number = building.getAddress().getNumber();
-                zip = building.getAddress().getZipCode();
-            }
-
-            City city = building.getCity();
-            Long cityId = city != null ? city.getId() : null;
-            String cityName = city != null ? city.getName() : null;
-
-            County county = null;
-            if (city != null) {
-                county = city.getCounty();
-            }
-            Long countyId = county != null ? county.getId() : null;
-            String countyName = county != null ? county.getName() : null;
-
-            Country country = null;
-            if (county != null) {
-                country = county.getCountry();
-            }
-            Long countryId = country != null ? country.getId() : null;
-            String countryName = country != null ? country.getName() : null;
-
-            Client owner = building.getOwner();
-            Long ownerId = owner != null ? owner.getId() : null;
-            String ownerName = owner != null ? owner.getName() : null;
-
-            return new BuildingViewDTO(
-                    building.getId(),
-                    street,
-                    number,
-                    zip,
-                    building.getConstructionYear(),
-                    building.getBuildingType(),
-                    building.getNumberOfFloors(),
-                    building.getSurfaceArea(),
-                    building.getInsuredValue(),
-                    cityId,
-                    cityName,
-                    countyId,
-                    countyName,
-                    countryId,
-                    countryName,
-                    ownerId,
-                    ownerName
-            );
-        }).collect(Collectors.toList());
-
-        return new PageImpl<>(dtos, pageReq, buildings.getTotalElements());
+        return buildingRepository.findAll(getSpecification(dto), pageReq).map(buildingService::mapToView);
     }
 
     @Override
@@ -160,5 +112,14 @@ public class BuildingSearchServiceImpl implements SearchService<BuildingSearchDT
             query.distinct(true);
             return criteriaBuilder.and(predicates.toArray(new Predicate[0]));
         };
+    }
+
+    public BuildingViewDTOPage toView(Page<BuildingViewDTO> page) {
+        return new BuildingViewDTOPage()
+                .content(page.getContent())
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .number(page.getNumber())
+                .size(page.getSize());
     }
 }

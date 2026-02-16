@@ -1,16 +1,23 @@
 package learning.assignment_insurance.service.building;
 
-import learning.assignment_insurance.dto.building.BuildingCreateDTO;
-import learning.assignment_insurance.dto.building.BuildingUpdateDTO;
+//import learning.assignment_insurance.dto.building.BuildingCreateDTO;
+//import learning.assignment_insurance.dto.building.BuildingUpdateDTO;
+import learning.assignment_insurance.generated.model.BuildingCreateDTO;
+import learning.assignment_insurance.generated.model.BuildingUpdateDTO;
+import learning.assignment_insurance.generated.model.BuildingViewDTO;
 import learning.assignment_insurance.model.entity.Building;
 
 public interface BuildingService {
 
-    Building getBuildingById(Long id);
+    BuildingViewDTO getBuildingView(Long id);
 
-    Building updateBuilding(Long id, BuildingUpdateDTO buildingDTO);
+    Building getBuilding(Long id);
 
-    Building createBuilding(Long clientId, BuildingCreateDTO buildingCreateDTO);
+    BuildingViewDTO updateBuilding(Long id, BuildingUpdateDTO buildingDTO);
 
-    boolean deleteBuilding(Long id);
+    BuildingViewDTO createBuilding(Long clientId, BuildingCreateDTO buildingCreateDTO);
+
+    Boolean deleteBuilding(Long id);
+
+    BuildingViewDTO mapToView(Building building);
 }

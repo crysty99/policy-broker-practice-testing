@@ -3,8 +3,9 @@ package learning.assignment_insurance.model.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
+import learning.assignment_insurance.generated.model.ClientType;
 import learning.assignment_insurance.model.embeddable.Address;
-import learning.assignment_insurance.util.ClientType;
+//import learning.assignment_insurance.util.ClientType;
 import lombok.Data;
 
 import java.util.HashSet;

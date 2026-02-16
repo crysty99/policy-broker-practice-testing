@@ -3,7 +3,8 @@ package learning.assignment_insurance.service.building;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
-import learning.assignment_insurance.dto.building.BuildingCreateDTO;
+//import learning.assignment_insurance.dto.building.BuildingCreateDTO;
+import learning.assignment_insurance.generated.model.BuildingCreateDTO;
 import org.junit.jupiter.api.Test;
 import learning.assignment_insurance.util.BuildingTestData;
 

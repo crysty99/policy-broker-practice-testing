@@ -1,0 +1,177 @@
+createBroker:
+  post:
+    tags: [BrokerManagement]
+    operationId: createBroker
+    x-roles: [ADMIN]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/broker.yaml#/BrokerCreateDTO'
+    responses:
+      "201":
+        description: Broker created
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/broker.yaml#/BrokerViewDTO'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "409":
+        $ref: '../responses/common.yaml#/Conflict'
+      "415":
+        $ref: '../responses/common.yaml#/UnsupportedMediaType'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+updateBroker:
+  patch:
+    tags: [BrokerManagement]
+    operationId: updateBroker
+    x-roles: [ADMIN]
+    parameters:
+      - name: id
+        in: query
+        required: true
+        schema: { type: integer, format: int64 }
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/broker.yaml#/BrokerUpdateDTO'
+    responses:
+      "200":
+        description: Broker updated
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/broker.yaml#/BrokerViewDTO'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "404":
+        $ref: '../responses/common.yaml#/NotFound'
+      "409":
+        $ref: '../responses/common.yaml#/Conflict'
+      "415":
+        $ref: '../responses/common.yaml#/UnsupportedMediaType'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+setBrokerActive:
+  patch:
+    tags: [BrokerManagement]
+    operationId: setBrokerActive
+    x-roles: [ADMIN]
+    parameters:
+      - name: id
+        in: query
+        required: true
+        schema: { type: integer, format: int64 }
+      - name: active
+        in: query
+        required: true
+        schema: { type: boolean }
+    responses:
+      "200":
+        description: Broker status updated
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/broker.yaml#/BrokerViewDTO'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "404":
+        $ref: '../responses/common.yaml#/NotFound'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+getBrokerById:
+  get:
+    tags: [BrokerManagement]
+    operationId: getBrokerById
+    x-roles: [ADMIN]
+    parameters:
+      - name: id
+        in: query
+        required: true
+        schema: { type: integer, format: int64 }
+    responses:
+      "200":
+        description: Broker found
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/broker.yaml#/BrokerViewDTO'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "404":
+        $ref: '../responses/common.yaml#/NotFound'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+searchBrokers:
+  post:
+    tags: [BrokerManagement]
+    operationId: searchBrokers
+    x-roles: [ADMIN]
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/broker.yaml#/BrokerSearchDTO'
+    parameters:
+      - name: page
+        in: query
+        schema: { type: integer, default: 0 }
+      - name: size
+        in: query
+        schema: { type: integer, default: 20 }
+      - name: sort
+        in: query
+        schema: { type: string, default: "[]" }
+    responses:
+      "200":
+        description: Paged broker results
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/broker.yaml#/BrokerViewDTOPage'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "415":
+        $ref: '../responses/common.yaml#/UnsupportedMediaType'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'

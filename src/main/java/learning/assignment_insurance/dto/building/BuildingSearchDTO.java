@@ -2,7 +2,7 @@ package learning.assignment_insurance.dto.building;
 
 import learning.assignment_insurance.util.BuildingType;
 import lombok.Data;
-
+@Deprecated
 @Data
 public class BuildingSearchDTO {
     private String street;

@@ -1,14 +1,17 @@
 package learning.assignment_insurance.service.building;
 
-import learning.assignment_insurance.dto.building.BuildingSearchDTO;
-import learning.assignment_insurance.dto.building.BuildingViewDTO;
+//import learning.assignment_insurance.dto.building.BuildingSearchDTO;
+//import learning.assignment_insurance.dto.building.BuildingViewDTO;
+import learning.assignment_insurance.generated.model.BuildingSearchDTO;
+import learning.assignment_insurance.generated.model.BuildingType;
+import learning.assignment_insurance.generated.model.BuildingViewDTO;
 import learning.assignment_insurance.model.embeddable.Address;
 import learning.assignment_insurance.model.entity.*;
 import learning.assignment_insurance.model.entity.geography.City;
 import learning.assignment_insurance.model.entity.geography.Country;
 import learning.assignment_insurance.model.entity.geography.County;
 import learning.assignment_insurance.repository.BuildingRepository;
-import learning.assignment_insurance.util.BuildingType;
+//import learning.assignment_insurance.util.BuildingType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -32,9 +35,32 @@ class BuildingSearchTest {
     @Mock
     private BuildingRepository buildingRepository;
 
+    @Mock
+    private BuildingService buildingService;
+
     @InjectMocks
     private BuildingSearchServiceImpl buildingSearchService;
 
+    private BuildingViewDTO createBuildingViewDTO() {
+        return new BuildingViewDTO()
+        .id(100L)
+        .street("Street Test")
+        .number("10")
+        .zipCode("400000")
+        .constructionYear(2005)
+        .buildingType(BuildingType.RESIDENTIAL)
+        .numberOfFloors(3)
+        .surfaceArea(120.5)
+        .insuredValue(new BigDecimal("123456.78"))
+        .cityId(3L)
+        .cityName("Cluj-Napoca")
+        .countyId(2L)
+        .countyName("Cluj")
+        .countryId(1L)
+        .countryName("Romania")
+        .ownerId(4L)
+        .ownerName("Client Test");
+    }
     private Building createBuildingEntity() {
         Country country = new Country();
         country.setId(1L);
@@ -93,6 +119,7 @@ class BuildingSearchTest {
         BuildingSearchDTO dto = new BuildingSearchDTO(); // no filters
 
         // when
+        when(buildingService.mapToView(any(Building.class))).thenReturn(createBuildingViewDTO());
         Page<BuildingViewDTO> result = buildingSearchService.search(dto, page, size, sort);
 
         // then
@@ -100,7 +127,7 @@ class BuildingSearchTest {
         assertEquals(1, result.getTotalElements());
         assertEquals(1, result.getContent().size());
 
-        BuildingViewDTO view = result.getContent().get(0);
+        BuildingViewDTO view = result.getContent().getFirst();
         assertEquals(100L, view.getId());
         assertEquals("Street Test", view.getStreet());
         assertEquals("10", view.getNumber());
@@ -144,7 +171,7 @@ class BuildingSearchTest {
         when(buildingRepository.findAll(Mockito.<Specification<Building>>any(), any(Pageable.class)))
                 .thenReturn(pageResult);
 
-        BuildingSearchDTO dto = new BuildingSearchDTO();
+        BuildingSearchDTO dto = new BuildingSearchDTO().cityName("Cluj");
 
         // when
         Page<BuildingViewDTO> result = buildingSearchService.search(dto, page, size, sort);

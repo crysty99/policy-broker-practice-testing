@@ -1,7 +1,8 @@
 package learning.assignment_insurance.model.entity;
 
 import jakarta.persistence.*;
-import learning.assignment_insurance.util.ClientType;
+//import learning.assignment_insurance.util.ClientType;
+import learning.assignment_insurance.generated.model.ClientType;
 import learning.assignment_insurance.util.RequestStatus;
 import lombok.Data;
 

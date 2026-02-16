@@ -3,7 +3,8 @@ package learning.assignment_insurance.service.client;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
-import learning.assignment_insurance.dto.client.ClientCreateDTO;
+//import learning.assignment_insurance.dto.client.ClientCreateDTO;
+import learning.assignment_insurance.generated.model.ClientCreateDTO;
 import learning.assignment_insurance.util.ClientTestData;
 import org.junit.jupiter.api.Test;
 
@@ -18,8 +19,7 @@ class ClientCreateValidationTest {
 
     @Test
     void blankIdentificationNumber_fails() {
-        ClientCreateDTO dto = ClientTestData.validCreateDTO();
-        dto.setIdentificationNumber(" ");
+        ClientCreateDTO dto = ClientTestData.validCreateDTO().identificationNumber(" ");
 
         Set<ConstraintViolation<ClientCreateDTO>> v = VALIDATOR.validate(dto);
 

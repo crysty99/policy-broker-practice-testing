@@ -1,0 +1,54 @@
+BrokerStatus:
+  type: string
+  enum: [ACTIVE, INACTIVE]
+
+BrokerViewDTO:
+  type: object
+  properties:
+    id: { type: integer, format: int64 }
+    username: { type: string }
+    email: { type: string, format: email }
+    brokerCode: { type: string }
+    brokerName: { type: string }
+    brokerPhone: { type: string }
+    brokerStatus: { $ref: '#/BrokerStatus' }
+    brokerCommissionPercentage: { type: number } # big decimal
+
+BrokerCreateDTO:
+  type: object
+  required: [ username, password, email, brokerCode, brokerName, brokerStatus, brokerPhone, brokerCommissionPercentage ]
+  properties:
+    username: { type: string, minLength: 1 }
+    password: { type: string, minLength: 1 }
+    email: { type: string, format: email }
+    brokerCode: { type: string, minLength: 1 }
+    brokerName: { type: string, minLength: 1 }
+    brokerPhone: { type: string, minLength: 10 }
+    brokerStatus: { $ref: '#/BrokerStatus' }
+    brokerCommissionPercentage: { type: number, minimum: 0.0, maximum: 1.0 } # big decimal
+
+BrokerUpdateDTO:
+  type: object
+  properties:
+    brokerName: { type: string, nullable: true }
+    brokerPhone: { type: string, nullable: true }
+    email: { type: string, format: email, nullable: true }
+    brokerStatus: { $ref: '#/BrokerStatus' }
+    brokerCommissionPercentage: { type: number, minimum: 0.0, maximum: 1.0, nullable: true } # big decimal
+
+BrokerSearchDTO:
+  type: object
+  properties:
+    brokerCode: { type: string }
+    brokerName: { type: string }
+    email: { type: string, format: email }
+    status: { $ref: '#/BrokerStatus' }
+
+BrokerViewDTOPage:
+  type: object
+  properties:
+    content: { type: array, items: { $ref: '#/BrokerViewDTO' } }
+    totalElements: { type: integer, format: int64 }
+    totalPages: { type: integer }
+    number: { type: integer }
+    size: { type: integer }

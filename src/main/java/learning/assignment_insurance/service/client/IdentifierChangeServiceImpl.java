@@ -2,13 +2,15 @@ package learning.assignment_insurance.service.client;
 
 import jakarta.persistence.EntityNotFoundException;
 import learning.assignment_insurance.dto.client.IdentifierChangeRequestDTO;
+import learning.assignment_insurance.generated.model.ClientType;
 import learning.assignment_insurance.model.entity.Client;
 import learning.assignment_insurance.model.entity.IdentifierChangeRequest;
 import learning.assignment_insurance.model.entity.IdentifierHistory;
 import learning.assignment_insurance.repository.ClientRepository;
 import learning.assignment_insurance.repository.IdentifierChangeRequestRepository;
 import learning.assignment_insurance.repository.IdentifierHistoryRepository;
-import learning.assignment_insurance.util.ClientType;
+//import learning.assignment_insurance.util.ClientType;
+//import learning.assignment_insurance.util.ClientType;
 import learning.assignment_insurance.util.RequestStatus;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;

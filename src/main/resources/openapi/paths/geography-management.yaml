@@ -1,0 +1,81 @@
+getCountries:
+  get:
+    tags: [GeographyManagement]
+    operationId: getCountries
+    responses:
+      "200":
+        description: List of countries
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/geography.yaml#/CountryDTO'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+getCountiesByCountry:
+  get:
+    tags: [GeographyManagement]
+    operationId: getCountiesByCountry
+    parameters:
+      - name: countryId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      "200":
+        description: List of counties for the given country
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/geography.yaml#/CountyDTO'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "404":
+        $ref: '../responses/common.yaml#/NotFound'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+getCitiesByCounty:
+  get:
+    tags: [GeographyManagement]
+    operationId: getCitiesByCounty
+    parameters:
+      - name: countyId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+    responses:
+      "200":
+        description: List of cities for the given county
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/geography.yaml#/CityDTO'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "404":
+        $ref: '../responses/common.yaml#/NotFound'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
