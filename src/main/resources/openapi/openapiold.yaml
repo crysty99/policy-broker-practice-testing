@@ -1,0 +1,199 @@
+#openapi: 3.0.3
+#info:
+#  title: Assignment Insurance API
+#  version: "1.0"
+#tags:
+#  - name: BrokerManagement
+#    description: Admin operations for brokers
+#
+#paths:
+#  /createBroker:
+#    post:
+#      tags: [BrokerManagement]
+#      operationId: createBroker
+#      requestBody:
+#        required: true
+#        content:
+#          application/json:
+#            schema:
+#              $ref: '#/components/schemas/BrokerCreateDTO'
+#      responses:
+#        "200":
+#          description: Broker created
+#          content:
+#            application/json:
+#              schema:
+#                $ref: '#/components/schemas/BrokerViewDTO'
+#        "400": { description: Invalid input }
+#        "409": { description: Broker already exists }
+#
+#  /updateBroker:
+#    patch:
+#      tags: [BrokerManagement]
+#      operationId: updateBroker
+#      parameters:
+#        - name: id
+#          in: query
+#          required: true
+#          schema: { type: integer, format: int64 }
+#      requestBody:
+#        required: true
+#        content:
+#          application/json:
+#            schema:
+#              $ref: '#/components/schemas/BrokerUpdateDTO'
+#      responses:
+#        "200":
+#          description: Broker updated
+#          content:
+#            application/json:
+#              schema:
+#                $ref: '#/components/schemas/BrokerViewDTO'
+#        "404": { description: Broker not found }
+#
+#  /setBrokerActive:
+#    patch:
+#      tags: [BrokerManagement]
+#      operationId: setBrokerActive
+#      parameters:
+#        - name: id
+#          in: query
+#          required: true
+#          schema: { type: integer, format: int64 }
+#        - name: active
+#          in: query
+#          required: true
+#          schema: { type: boolean }
+#      responses:
+#        "200":
+#          description: Broker status updated
+#          content:
+#            application/json:
+#              schema:
+#                $ref: '#/components/schemas/BrokerViewDTO'
+#        "404": { description: Broker not found }
+#
+#  /getBrokerById:
+#    get:
+#      tags: [BrokerManagement]
+#      operationId: getBrokerById
+#      parameters:
+#        - name: id
+#          in: query
+#          required: true
+#          schema: { type: integer, format: int64 }
+#      responses:
+#        "200":
+#          description: Broker found
+#          content:
+#            application/json:
+#              schema:
+#                $ref: '#/components/schemas/BrokerViewDTO'
+#        "404": { description: Broker not found }
+#
+#  /searchBrokers:
+#    post:
+#      tags: [BrokerManagement]
+#      operationId: searchBrokers
+#      requestBody:
+#        required: false
+#        content:
+#          application/json:
+#            schema:
+#              $ref: '#/components/schemas/BrokerSearchDTO'
+#      parameters:
+#        - name: page
+#          in: query
+#          schema: { type: integer, default: 0 }
+#        - name: size
+#          in: query
+#          schema: { type: integer, default: 20 }
+#        - name: sort
+#          in: query
+#          schema: { type: string, default: "[]" }
+#      responses:
+#        "200":
+#          description: Paged broker results
+#          content:
+#            application/json:
+#              schema:
+#                $ref: '#/components/schemas/BrokerViewDTOPage'
+#
+#components:
+#  schemas:
+#    BrokerStatus:
+#      type: string
+#      enum: [ACTIVE, INACTIVE]
+#
+#    BrokerViewDTO:
+#      type: object
+#      properties:
+#        id: { type: integer, format: int64 }
+#        username: { type: string }
+#        email: { type: string, format: email }
+#        brokerCode: { type: string }
+#        brokerName: { type: string }
+#        brokerPhone: { type: string, nullable: true }
+#        brokerStatus: { $ref: '#/components/schemas/BrokerStatus' }
+#        brokerCommissionPercentage:
+#          type: number
+#          format: bigdecimal
+#
+#    BrokerCreateDTO:
+#      type: object
+#      required:
+#        - username
+#        - password
+#        - email
+#        - brokerCode
+#        - brokerName
+#        - brokerStatus
+#        - brokerPhone
+#        - brokerCommissionPercentage
+#      properties:
+#        username: { type: string, minLength: 1 }
+#        password: { type: string, minLength: 1 }
+#        email: { type: string, format: email }
+#        brokerCode: { type: string, minLength: 1 }
+#        brokerName: { type: string, minLength: 1 }
+#        brokerPhone: { type: string, minLength: 10 }
+#        brokerStatus: { $ref: '#/components/schemas/BrokerStatus' }
+#        brokerCommissionPercentage:
+#          type: number
+#          format: bigdecimal
+#          minimum: 0.0
+#          maximum: 1.0
+#
+#    BrokerUpdateDTO:
+#      type: object
+#      properties:
+#        brokerName: { type: string, nullable: true }
+#        brokerPhone: { type: string, nullable: true }
+#        email: { type: string, format: email, nullable: true }
+#        brokerStatus: { $ref: '#/components/schemas/BrokerStatus' }
+#        brokerCommissionPercentage:
+#          type: number
+#          format: bigdecimal
+#          minimum: 0.0
+#          maximum: 1.0
+#          nullable: true
+#
+#    BrokerSearchDTO:
+#      type: object
+#      properties:
+#        brokerCode: { type: string, nullable: true }
+#        brokerName: { type: string, nullable: true }
+#        email: { type: string, format: email, nullable: true }
+#        status: { $ref: '#/components/schemas/BrokerStatus' }
+#
+#    BrokerViewDTOPage:
+#      type: object
+#      properties:
+#        content:
+#          type: array
+#          items:
+#            $ref: '#/components/schemas/BrokerViewDTO'
+#        totalElements: { type: integer, format: int64 }
+#        totalPages: { type: integer }
+#        number: { type: integer }
+#        size: { type: integer }

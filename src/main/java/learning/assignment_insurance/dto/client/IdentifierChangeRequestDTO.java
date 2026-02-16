@@ -1,6 +1,7 @@
 package learning.assignment_insurance.dto.client;
 
-import learning.assignment_insurance.util.ClientType;
+//import learning.assignment_insurance.util.ClientType;
+import learning.assignment_insurance.generated.model.ClientType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 

@@ -1,0 +1,62 @@
+BadRequest:
+  description: Bad Request (validation / invalid params / malformed body)
+  content:
+    application/json:
+      schema:
+        $ref: '../schemas/error-response.yaml#/ErrorResponse'
+
+Unauthorized:
+  description: Unauthorized (not logged in / invalid credentials)
+  content:
+    application/json:
+      schema:
+        $ref: '../schemas/error-response.yaml#/ErrorResponse'
+
+Forbidden:
+  description: Forbidden (not authorized)
+  content:
+    application/json:
+      schema:
+        $ref: '../schemas/error-response.yaml#/ErrorResponse'
+
+NotFound:
+  description: Resource not found
+  content:
+    application/json:
+      schema:
+        $ref: '../schemas/error-response.yaml#/ErrorResponse'
+
+Conflict:
+  description: Conflict (data integrity / duplicates)
+  content:
+    application/json:
+      schema:
+        $ref: '../schemas/error-response.yaml#/ErrorResponse'
+
+UnsupportedMediaType:
+  description: Unsupported Media Type (Content-Type)
+  content:
+    application/json:
+      schema:
+        $ref: '../schemas/error-response.yaml#/ErrorResponse'
+
+NotAcceptable:
+  description: Not Acceptable
+  content:
+    application/json:
+      schema:
+        $ref: '../schemas/error-response.yaml#/ErrorResponse'
+
+MethodNotAllowed:
+  description: Method Not Allowed
+  content:
+    application/json:
+      schema:
+        $ref: '../schemas/error-response.yaml#/ErrorResponse'
+
+InternalServerError:
+  description: Internal Server Error
+  content:
+    application/json:
+      schema:
+        $ref: '../schemas/error-response.yaml#/ErrorResponse'

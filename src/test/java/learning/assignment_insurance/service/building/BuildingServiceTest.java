@@ -1,15 +1,19 @@
 package learning.assignment_insurance.service.building;
 
 import jakarta.persistence.EntityNotFoundException;
-import learning.assignment_insurance.dto.building.BuildingCreateDTO;
-import learning.assignment_insurance.dto.building.BuildingUpdateDTO;
+//import learning.assignment_insurance.dto.building.BuildingCreateDTO;
+//import learning.assignment_insurance.dto.building.BuildingUpdateDTO;
+import learning.assignment_insurance.generated.model.BuildingCreateDTO;
+import learning.assignment_insurance.generated.model.BuildingType;
+import learning.assignment_insurance.generated.model.BuildingUpdateDTO;
+import learning.assignment_insurance.generated.model.BuildingViewDTO;
 import learning.assignment_insurance.model.entity.Building;
 import learning.assignment_insurance.model.entity.geography.City;
 import learning.assignment_insurance.model.entity.Client;
 import learning.assignment_insurance.repository.BuildingRepository;
 import learning.assignment_insurance.repository.CityRepository;
 import learning.assignment_insurance.service.client.ClientServiceImpl;
-import learning.assignment_insurance.util.BuildingType;
+//import learning.assignment_insurance.util.BuildingType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -52,18 +56,18 @@ class BuildingServiceTest {
     void getBuildingById_found_returnsBuilding() {
         when(buildingRepository.findById(1L)).thenReturn(Optional.of(existing));
 
-        Building result = buildingService.getBuildingById(1L);
+        Building result = buildingService.getBuilding(1L);
 
         assertSame(existing, result);
         verify(buildingRepository).findById(1L);
     }
 
     @Test
-    void getBuildingById_notFound_throws() {
+    void getBuildingView_notFound_throws() {
         when(buildingRepository.findById(404L)).thenReturn(Optional.empty());
 
         EntityNotFoundException ex = assertThrows(EntityNotFoundException.class,
-                () -> buildingService.getBuildingById(404L));
+                () -> buildingService.getBuildingView(404L));
 
         assertTrue(ex.getMessage().contains("Building not found: 404"));
         verify(buildingRepository).findById(404L);
@@ -74,21 +78,22 @@ class BuildingServiceTest {
         BuildingCreateDTO dto = BuildingTestData.validCreateDTO();
         dto.setCityId(20L);
 
-        when(clientService.getClientById(10L)).thenReturn(client);
+        when(clientService.getClient(10L)).thenReturn(client);
         when(cityRepository.findById(20L)).thenReturn(Optional.of(city));
         when(buildingRepository.save(any(Building.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        Building saved = buildingService.createBuilding(10L, dto);
+        BuildingViewDTO saved = buildingService.createBuilding(10L, dto);
 
-        ArgumentCaptor<Building> captor = ArgumentCaptor.forClass(Building.class);
-        verify(buildingRepository).save(captor.capture());
-        Building toSave = captor.getValue();
+//        ArgumentCaptor<Building> captor = ArgumentCaptor.forClass(Building.class);
+//        verify(buildingRepository).save(captor.capture());
+//        Building toSave = captor.getValue();
 
-        assertSame(client, toSave.getOwner());
-        assertSame(city, toSave.getCity());
-        assertEquals(BuildingType.OFFICE, toSave.getBuildingType());
-        assertEquals(new BigDecimal("250000.00"), toSave.getInsuredValue());
-        assertSame(toSave, saved);
+        assertEquals(client.getId(), saved.getOwnerId());
+        assertEquals(client.getName(), saved.getOwnerName());
+        assertEquals(city.getId(), saved.getCityId());
+        assertEquals(city.getName(), saved.getCityName());
+        assertEquals(BuildingType.OFFICE, saved.getBuildingType());
+        assertEquals(new BigDecimal("250000.00"), saved.getInsuredValue());
     }
 
     @Test
@@ -96,7 +101,7 @@ class BuildingServiceTest {
         BuildingCreateDTO dto = BuildingTestData.validCreateDTO();
         dto.setCityId(999L);
 
-        when(clientService.getClientById(10L)).thenReturn(client);
+        when(clientService.getClient(10L)).thenReturn(client);
         when(cityRepository.findById(999L)).thenReturn(Optional.empty());
 
         EntityNotFoundException ex = assertThrows(EntityNotFoundException.class,
@@ -117,9 +122,10 @@ class BuildingServiceTest {
         when(cityRepository.findById(30L)).thenReturn(Optional.of(newCity));
         when(buildingRepository.save(any(Building.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        Building updated = buildingService.updateBuilding(1L, dto);
+        BuildingViewDTO updated = buildingService.updateBuilding(1L, dto);
 
-        assertSame(newCity, updated.getCity());
+        assertEquals(newCity.getName(), updated.getCityName());
+        assertEquals(newCity.getId(), updated.getCityId());
         assertEquals(2020, updated.getConstructionYear());
         assertEquals(BuildingType.RESIDENTIAL, updated.getBuildingType()); // unchanged
 
@@ -134,9 +140,9 @@ class BuildingServiceTest {
         when(buildingRepository.findById(1L)).thenReturn(Optional.of(existing));
         when(buildingRepository.save(any(Building.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        Building updated = buildingService.updateBuilding(1L, dto);
+        BuildingViewDTO updated = buildingService.updateBuilding(1L, dto);
 
-        assertSame(city, updated.getCity());
+        assertEquals(city.getId(), updated.getCityId());
         assertEquals(BuildingType.RESIDENTIAL, updated.getBuildingType());
         assertEquals(new BigDecimal("100000.00"), updated.getInsuredValue());
 

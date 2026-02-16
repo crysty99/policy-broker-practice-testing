@@ -1,0 +1,67 @@
+ClientType:
+  type: string
+  enum: [INDIVIDUAL, COMPANY]
+
+ClientViewDTO:
+  type: object
+  required: [ id, type, name, identificationNumber ]
+  properties:
+    id: { type: integer, format: int64 }
+    type: { $ref: '#/ClientType' }
+    name: { type: string }
+    identificationNumber: { type: string }
+    contactEmail: { type: string, format: email }
+    phoneNumber: { type: string }
+    address: { $ref: '../schemas/building.yaml#/Address' }
+
+ClientCreateDTO:
+  type: object
+  required: [ identificationNumber, type, name ]
+  properties:
+    identificationNumber: { type: string, minLength: 1, pattern: '.*\S.*', description: "Unique identifier (CNP/CUI). Must not be blank." }
+    type: { $ref: '#/ClientType' }
+    name: { type: string, minLength: 1, maxLength: 200, pattern: '.*\S.*', description: "Client name. Must not be blank." }
+    contactEmail: { type: string, format: email, description: "Optional email. If provided, must be a valid email." }
+    phoneNumber: { type: string, description: "Optional phone number.", minLength: 2, maxLength: 20 }
+    address: { $ref: '../schemas/building.yaml#/Address' }
+
+
+ClientUpdateDTO:
+  type: object
+  properties:
+    type: { $ref: '#/ClientType', nullable: true }
+    name: { type: string, minLength: 2, maxLength: 200, nullable: true }
+    identificationNumber: { type: string, minLength: 1, nullable: true }
+    identificationChangeReason: { type: string, nullable: true }
+    contactEmail: { type: string, format: email, nullable: true }
+    phoneNumber: { type: string, minLength: 2, maxLength: 20, nullable: true }
+    address: { $ref: '../schemas/building.yaml#/Address', nullable: true }
+
+ClientUpdateResultDTO:
+  type: object
+  required: [ client, requested ]
+  properties:
+    client: { $ref: '#/ClientViewDTO' }
+    requested: { type: boolean }
+    requestId: { type: integer, format: int64}
+
+ClientSearchDTO:
+  type: object
+  properties:
+    type: { $ref: '#/ClientType' }
+    name: { type: string }
+    identificationNumber: { type: string }
+    contactEmail: { type: string, format: email}
+    phoneNumber: { type: string }
+    cityName: { type: string }
+    countyName: { type: string }
+    countryName: { type: string }
+
+ClientViewDTOPage:
+  type: object
+  properties:
+    content: { type: array, items: { $ref: '#/ClientViewDTO' } }
+    totalElements: { type: integer, format: int64 }
+    totalPages: { type: integer }
+    number: { type: integer }
+    size: { type: integer }

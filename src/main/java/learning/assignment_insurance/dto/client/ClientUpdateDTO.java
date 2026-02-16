@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import learning.assignment_insurance.model.embeddable.Address;
 import learning.assignment_insurance.util.ClientType;
 import lombok.Data;
-
+@Deprecated
 @Data
 public class ClientUpdateDTO {
 

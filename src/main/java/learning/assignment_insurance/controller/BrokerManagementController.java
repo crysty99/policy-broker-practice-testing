@@ -10,6 +10,7 @@ import learning.assignment_insurance.generated.model.*;
 import learning.assignment_insurance.service.user.broker.BrokerSearchServiceImpl;
 import learning.assignment_insurance.service.user.broker.BrokerService;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -29,40 +30,28 @@ public class BrokerManagementController implements BrokerManagementApi {
     }
 
     @Override
-    public ResponseEntity<BrokerViewDTO> createBroker(@Valid @RequestBody BrokerCreateDTO dto) {
-        return ResponseEntity.ok(brokerService.createBroker(dto));
+    public ResponseEntity<BrokerViewDTO> createBroker(BrokerCreateDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(brokerService.createBroker(dto));
     }
 
     @Override
-    public ResponseEntity<BrokerViewDTO> updateBroker(@RequestParam("id") Long brokerId,
-                                                      @Valid @RequestBody BrokerUpdateDTO dto) {
+    public ResponseEntity<BrokerViewDTO> updateBroker(Long brokerId, BrokerUpdateDTO dto) {
         return ResponseEntity.ok(brokerService.updateBroker(brokerId, dto));
     }
 
     @Override
-    public ResponseEntity<BrokerViewDTO> setBrokerActive(@RequestParam("id") Long brokerId,
-                                                         @RequestParam("active") Boolean active) {
+    public ResponseEntity<BrokerViewDTO> setBrokerActive(Long brokerId,Boolean active) {
         return ResponseEntity.ok(brokerService.setBrokerStatus(brokerId, active));
     }
 
     @Override
-    public ResponseEntity<BrokerViewDTO> getBrokerById(@RequestParam("id") Long brokerId) {
+    public ResponseEntity<BrokerViewDTO> getBrokerById(Long brokerId) {
         return ResponseEntity.ok(brokerService.getBrokerView(brokerId));
     }
 
     @Override
-    public ResponseEntity<BrokerViewDTOPage> searchBrokers(Integer page, Integer size, String sort,
-                                                           @Valid @RequestBody(required = false) BrokerSearchDTO dto) {
-        Page<BrokerViewDTO> result = brokerSearchService.search(dto, page, size, sort);
-        return ResponseEntity.ok(toBrokerViewDTOPage(result));
-    }
-
-    private BrokerViewDTOPage toBrokerViewDTOPage(Page<BrokerViewDTO> page) {
-        return new BrokerViewDTOPage()
-                .content(page.getContent())
-                .totalElements(page.getTotalElements())
-                .totalPages(page.getTotalPages())
-                .number(page.getNumber())
-                .size(page.getSize());
+    public ResponseEntity<BrokerViewDTOPage> searchBrokers(Integer page,Integer size,String sort,BrokerSearchDTO dto) {
+        var result = brokerSearchService.search(dto, page, size, sort);
+        return ResponseEntity.ok(brokerSearchService.toView(result));
     }
 }

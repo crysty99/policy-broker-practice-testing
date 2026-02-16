@@ -10,7 +10,7 @@ import learning.assignment_insurance.util.BuildingType;
 import lombok.Data;
 
 import java.math.BigDecimal;
-
+@Deprecated
 @Data
 public class BuildingCreateDTO {
 

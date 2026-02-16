@@ -5,6 +5,7 @@ import jakarta.persistence.criteria.Predicate;
 //import learning.assignment_insurance.dto.user.broker.BrokerViewDTO;
 import learning.assignment_insurance.generated.model.BrokerSearchDTO;
 import learning.assignment_insurance.generated.model.BrokerViewDTO;
+import learning.assignment_insurance.generated.model.BrokerViewDTOPage;
 import learning.assignment_insurance.model.entity.user.User;
 import learning.assignment_insurance.repository.UserRepository;
 import learning.assignment_insurance.service.SearchService;
@@ -37,6 +38,15 @@ public class BrokerSearchServiceImpl implements SearchService<BrokerSearchDTO> {
         return userRepository.findAll(getSpecification(dto), pageReq).map(brokerService::mapToView);
     }
 
+    public BrokerViewDTOPage toView(Page<BrokerViewDTO> page) {
+        return new BrokerViewDTOPage()
+                .content(page.getContent())
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .number(page.getNumber())
+                .size(page.getSize());
+    }
+
     @Override
     public Specification<User> getSpecification(BrokerSearchDTO dto) {
         return (root, query, criteriaBuilder) -> {
@@ -47,17 +57,17 @@ public class BrokerSearchServiceImpl implements SearchService<BrokerSearchDTO> {
 
             if (dto == null) return criteriaBuilder.and(predicates.toArray(new Predicate[0]));
 
-            if (dto.getEmail().isPresent() && !dto.getEmail().get().isBlank()) {
-                predicates.add(criteriaBuilder.equal(criteriaBuilder.lower(root.get("email")), dto.getEmail().get().trim().toLowerCase()));
+            if (dto.getEmail() != null && !dto.getEmail().isBlank()) {
+                predicates.add(criteriaBuilder.equal(criteriaBuilder.lower(root.get("email")), dto.getEmail().trim().toLowerCase()));
             }
 
-            if (dto.getBrokerCode().isPresent() && !dto.getBrokerCode().get().isBlank()) {
-                String pattern = "%" + dto.getBrokerCode().get().trim().toLowerCase() + "%";
+            if (dto.getBrokerCode() != null && !dto.getBrokerCode().isBlank()) {
+                String pattern = "%" + dto.getBrokerCode().trim().toLowerCase() + "%";
                 predicates.add(criteriaBuilder.like(criteriaBuilder.lower(root.get("brokerCode")), pattern));
             }
 
-            if (dto.getBrokerName().isPresent() && !dto.getBrokerName().get().isBlank()) {
-                String pattern = "%" + dto.getBrokerName().get().trim().toLowerCase() + "%";
+            if (dto.getBrokerName() != null && !dto.getBrokerName().isBlank()) {
+                String pattern = "%" + dto.getBrokerName().trim().toLowerCase() + "%";
                 predicates.add(criteriaBuilder.like(criteriaBuilder.lower(root.get("brokerName")), pattern));
             }
 
