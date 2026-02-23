@@ -5,10 +5,11 @@ import jakarta.persistence.EntityNotFoundException;
 import learning.assignment_insurance.dto.metadata.currency.CurrencyCreateDTO;
 import learning.assignment_insurance.dto.metadata.currency.CurrencyUpdateDTO;
 import learning.assignment_insurance.dto.metadata.currency.CurrencyViewDTO;
+import learning.assignment_insurance.generated.model.PolicyStatus;
 import learning.assignment_insurance.model.entity.metadata.Currency;
 import learning.assignment_insurance.repository.CurrencyRepository;
 import learning.assignment_insurance.repository.PolicyRepository;
-import learning.assignment_insurance.util.PolicyStatus;
+//import learning.assignment_insurance.util.PolicyStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

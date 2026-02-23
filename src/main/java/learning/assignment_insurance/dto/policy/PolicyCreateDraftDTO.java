@@ -5,7 +5,7 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-
+@Deprecated
 @Data
 public class PolicyCreateDraftDTO {
 

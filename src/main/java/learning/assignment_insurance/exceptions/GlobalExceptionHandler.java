@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.ValidationException;
 import learning.assignment_insurance.generated.model.ErrorResponse;
 import org.hibernate.LazyInitializationException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -71,6 +72,16 @@ public class GlobalExceptionHandler {
         for (ConstraintViolation<?> v : ex.getConstraintViolations()) {
             errors.put(v.getPropertyPath().toString(), v.getMessage());
         }
+        return errorResponse("Validation failed", "VALIDATION_FAILED", request, errors);
+    }
+
+    // --------- 400: Manual validation (service-level) ----------
+    @ExceptionHandler(ValidationException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleValidationException(ValidationException ex, HttpServletRequest request) {
+        Map<String, String> errors = new HashMap<>();
+        errors.put("validation", ex.getMessage());
+
         return errorResponse("Validation failed", "VALIDATION_FAILED", request, errors);
     }
 

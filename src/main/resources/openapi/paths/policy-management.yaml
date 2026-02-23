@@ -1,0 +1,250 @@
+createDraftPolicy:
+  post:
+    tags: [PolicyManagement]
+    operationId: createDraftPolicy
+    x-roles: [BROKER]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/policy.yaml#/PolicyCreateDraftDTO'
+    responses:
+      "201":
+        description: Policy draft created
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/policy.yaml#/PolicyViewDTO'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "409":
+        $ref: '../responses/common.yaml#/Conflict'
+      "415":
+        $ref: '../responses/common.yaml#/UnsupportedMediaType'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+activatePolicy:
+  patch:
+    tags: [PolicyManagement]
+    operationId: activatePolicy
+    x-roles: [BROKER]
+    parameters:
+      - name: policyId
+        in: query
+        required: true
+        schema: { type: integer, format: int64 }
+    responses:
+      "200":
+        description: Policy activated
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/policy.yaml#/PolicyViewDTO'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "404":
+        $ref: '../responses/common.yaml#/NotFound'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+cancelPolicy:
+  patch:
+    tags: [PolicyManagement]
+    operationId: cancelPolicy
+    x-roles: [BROKER]
+    parameters:
+      - name: policyId
+        in: query
+        required: true
+        schema: { type: integer, format: int64 }
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/policy.yaml#/PolicyCancelDTO'
+    responses:
+      "200":
+        description: Policy cancelled
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/policy.yaml#/PolicyViewDTO'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "404":
+        $ref: '../responses/common.yaml#/NotFound'
+      "415":
+        $ref: '../responses/common.yaml#/UnsupportedMediaType'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+listPoliciesByClient:
+  get:
+    tags: [PolicyManagement]
+    operationId: listPoliciesByClient
+    x-roles: [BROKER]
+    parameters:
+      - name: clientId
+        in: query
+        required: true
+        schema: { type: integer, format: int64 }
+      - name: page
+        in: query
+        schema: { type: integer, default: 0, minimum: 0 }
+      - name: size
+        in: query
+        schema: { type: integer, default: 20, minimum: 1 }
+      - name: sort
+        in: query
+        schema: { type: string, default: "[]" }
+    responses:
+      "200":
+        description: Paged policy results by client
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/policy.yaml#/PolicyViewDTOPage'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+listMyPolicies:
+  get:
+    tags: [PolicyManagement]
+    operationId: listMyPolicies
+    x-roles: [BROKER]
+    parameters:
+      - name: page
+        in: query
+        schema: { type: integer, default: 0, minimum: 0 }
+      - name: size
+        in: query
+        schema: { type: integer, default: 20, minimum: 1 }
+      - name: sort
+        in: query
+        schema: { type: string, default: "[]" }
+    responses:
+      "200":
+        description: Paged policy results for current broker
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/policy.yaml#/PolicyViewDTOPage'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+listPoliciesByStatus:
+  get:
+    tags: [PolicyManagement]
+    operationId: listPoliciesByStatus
+    x-roles: [BROKER]
+    parameters:
+      - name: status
+        in: query
+        required: true
+        schema:
+          $ref: '../schemas/policy.yaml#/PolicyStatus'
+      - name: page
+        in: query
+        schema: { type: integer, default: 0, minimum: 0 }
+      - name: size
+        in: query
+        schema: { type: integer, default: 20, minimum: 1 }
+      - name: sort
+        in: query
+        schema: { type: string, default: "[]" }
+    responses:
+      "200":
+        description: Paged policy results by status
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/policy.yaml#/PolicyViewDTOPage'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+searchPolicies:
+  post:
+    tags: [PolicyManagement]
+    operationId: searchPolicies
+    x-roles: [BROKER]
+    requestBody:
+      required: false
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/policy.yaml#/PolicySearchDTO'
+    parameters:
+      - name: page
+        in: query
+        schema: { type: integer, default: 0, minimum: 0 }
+      - name: size
+        in: query
+        schema: { type: integer, default: 20, minimum: 1 }
+      - name: sort
+        in: query
+        schema: { type: string, default: "[]" }
+    responses:
+      "200":
+        description: Paged policy search results
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/policy.yaml#/PolicyViewDTOPage'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "415":
+        $ref: '../responses/common.yaml#/UnsupportedMediaType'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+

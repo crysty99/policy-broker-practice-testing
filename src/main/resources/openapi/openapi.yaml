@@ -12,6 +12,10 @@ tags:
     description: Broker operations for clients
   - name: GeographyManagement
     description: Admin operations for geography
+  - name: PolicyReports
+    description: Admin reports for policies
+  - name: PolicyManagement
+    description: Broker operations for policies
 
 security:
   - bearerAuth: []
@@ -61,6 +65,30 @@ paths:
   /getCitiesByCounty:
     $ref: './paths/geography-management.yaml#/getCitiesByCounty'
 
+  /getPolicyReportByCountry:
+    $ref: './paths/policy-reports.yaml#/getPolicyReportByCountry'
+  /getPolicyReportByCounty:
+    $ref: './paths/policy-reports.yaml#/getPolicyReportByCounty'
+  /getPolicyReportByCity:
+    $ref: './paths/policy-reports.yaml#/getPolicyReportByCity'
+  /getPolicyReportByBroker:
+    $ref: './paths/policy-reports.yaml#/getPolicyReportByBroker'
+
+  /createDraftPolicy:
+    $ref: './paths/policy-management.yaml#/createDraftPolicy'
+  /activatePolicy:
+    $ref: './paths/policy-management.yaml#/activatePolicy'
+  /cancelPolicy:
+    $ref: './paths/policy-management.yaml#/cancelPolicy'
+  /listPoliciesByClient:
+    $ref: './paths/policy-management.yaml#/listPoliciesByClient'
+  /listMyPolicies:
+    $ref: './paths/policy-management.yaml#/listMyPolicies'
+  /listPoliciesByStatus:
+    $ref: './paths/policy-management.yaml#/listPoliciesByStatus'
+  /searchPolicies:
+    $ref: './paths/policy-management.yaml#/searchPolicies'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -90,7 +118,7 @@ components:
 
 
   schemas:
-    # Broker schemas (per-key refs)
+    # Broker schemas
     BrokerStatus:
       $ref: './schemas/broker.yaml#/BrokerStatus'
     BrokerViewDTO:
@@ -104,7 +132,7 @@ components:
     BrokerViewDTOPage:
       $ref: './schemas/broker.yaml#/BrokerViewDTOPage'
 
-    # Building schemas (per-key refs)
+    # Building schemas
     BuildingType:
       $ref: './schemas/building.yaml#/BuildingType'
     Address:
@@ -122,7 +150,7 @@ components:
     BuildingViewDTOPage:
       $ref: './schemas/building.yaml#/BuildingViewDTOPage'
 
-    # Client schemas (per-key refs)
+    # Client schemas
     ClientType:
       $ref: './schemas/client.yaml#/ClientType'
     ClientViewDTO:
@@ -138,7 +166,7 @@ components:
     ClientViewDTOPage:
       $ref: './schemas/client.yaml#/ClientViewDTOPage'
 
-    # Geography schemas (per-key refs)
+    # Geography schemas
     CountryDTO:
       $ref: './schemas/geography.yaml#/CountryDTO'
     CountyDTO:
@@ -146,8 +174,33 @@ components:
     CityDTO:
       $ref: './schemas/geography.yaml#/CityDTO'
 
+    # Reports schemas
+    PolicyReportBaseRow:
+      $ref: './schemas/admin-reports.yaml#/PolicyReportBaseRow'
+    PolicyReportByCountryRow:
+      $ref: './schemas/admin-reports.yaml#/PolicyReportByCountryRow'
+    PolicyReportByCountyRow:
+      $ref: './schemas/admin-reports.yaml#/PolicyReportByCountyRow'
+    PolicyReportByCityRow:
+      $ref: './schemas/admin-reports.yaml#/PolicyReportByCityRow'
+    PolicyReportByBrokerRow:
+      $ref: './schemas/admin-reports.yaml#/PolicyReportByBrokerRow'
+
+    # Policy schemas
+    PolicyStatus:
+      $ref: './schemas/policy.yaml#/PolicyStatus'
+    PolicyCreateDraftDTO:
+      $ref: './schemas/policy.yaml#/PolicyCreateDraftDTO'
+    PolicyCancelDTO:
+      $ref: './schemas/policy.yaml#/PolicyCancelDTO'
+    PolicySearchDTO:
+      $ref: './schemas/policy.yaml#/PolicySearchDTO'
+    PolicyViewDTO:
+      $ref: './schemas/policy.yaml#/PolicyViewDTO'
+    PolicyViewDTOPage:
+      $ref: './schemas/policy.yaml#/PolicyViewDTOPage'
+
     # Shared ErrorResponse
     ErrorResponse:
       $ref: './schemas/error-response.yaml#/ErrorResponse'
-
 

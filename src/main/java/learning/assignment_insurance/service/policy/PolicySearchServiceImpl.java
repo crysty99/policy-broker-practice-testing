@@ -1,8 +1,9 @@
 package learning.assignment_insurance.service.policy;
 
 import jakarta.persistence.criteria.Predicate;
-import learning.assignment_insurance.dto.policy.PolicySearchDTO;
-import learning.assignment_insurance.dto.policy.PolicyViewDTO;
+import learning.assignment_insurance.generated.model.PolicySearchDTO;
+import learning.assignment_insurance.generated.model.PolicyViewDTO;
+import learning.assignment_insurance.generated.model.PolicyViewDTOPage;
 import learning.assignment_insurance.model.entity.Policy;
 import learning.assignment_insurance.repository.PolicyRepository;
 import learning.assignment_insurance.service.SearchService;
@@ -80,5 +81,14 @@ public class PolicySearchServiceImpl implements SearchService<PolicySearchDTO> {
 
             return cb.and(predicates.toArray(new Predicate[0]));
         };
+    }
+
+    public PolicyViewDTOPage toView(Page<PolicyViewDTO> page) {
+        return new PolicyViewDTOPage()
+                .content(page.getContent())
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .number(page.getNumber())
+                .size(page.getSize());
     }
 }

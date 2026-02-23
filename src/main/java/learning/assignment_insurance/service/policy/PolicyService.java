@@ -1,10 +1,7 @@
 package learning.assignment_insurance.service.policy;
 
-import learning.assignment_insurance.dto.policy.PolicyCancelDTO;
-import learning.assignment_insurance.dto.policy.PolicyCreateDraftDTO;
-import learning.assignment_insurance.dto.policy.PolicyViewDTO;
+import learning.assignment_insurance.generated.model.*;
 import learning.assignment_insurance.model.entity.Policy;
-import learning.assignment_insurance.util.PolicyStatus;
 import org.springframework.data.domain.Page;
 
 public interface PolicyService {

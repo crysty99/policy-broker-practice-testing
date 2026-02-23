@@ -1,0 +1,34 @@
+FromParam:
+  name: from
+  in: query
+  required: false
+  schema: { type: string, format: date }
+  description: Start date (inclusive), format YYYY-MM-DD.
+
+ToParam:
+  name: to
+  in: query
+  required: false
+  schema: { type: string, format: date }
+  description: End date (inclusive), format YYYY-MM-DD.
+
+StatusParam:
+  name: status
+  in: query
+  required: false
+  schema: { $ref: './policy.yaml#/PolicyStatus' }
+  description: Optional policy status filter.
+
+CurrencyParam:
+  name: currency
+  in: query
+  required: false
+  schema: { type: string, nullable: true }
+  description: Optional currency code filter (e.g., EUR, RON).
+
+BuildingTypeParam:
+  name: buildingType
+  in: query
+  required: false
+  schema: { $ref: './building.yaml#/BuildingType' }
+  description: Optional building type filter.

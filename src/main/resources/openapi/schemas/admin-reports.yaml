@@ -1,0 +1,47 @@
+PolicyReportBaseRow:
+  type: object
+  required: [ currency, policyCount, totalFinalPremium, totalFinalPremiumInBaseCurrency ]
+  properties:
+    currency: { type: string, description: "Currency of the aggregated premiums." }
+    policyCount: { type: integer, format: int64, description: "Number of policies in the group." }
+    totalFinalPremium: { type: number, format: bigdecimal, description: "Sum of final premiums in the group currency." }
+    totalFinalPremiumInBaseCurrency: { type: number, format: bigdecimal, description: "Sum of final premiums converted to base currency." }
+
+PolicyReportByCountryRow:
+  allOf:
+    - $ref: '#/PolicyReportBaseRow'
+    - type: object
+      required: [countryId, countryName]
+      properties:
+        countryId: { type: integer, format: int64 }
+        countryName: { type: string }
+
+PolicyReportByCountyRow:
+  allOf:
+    - $ref: '#/PolicyReportBaseRow'
+    - type: object
+      required: [countyId, countyName, countryId]
+      properties:
+        countyId: { type: integer, format: int64 }
+        countyName: { type: string }
+        countryId: { type: integer, format: int64 }
+
+PolicyReportByCityRow:
+  allOf:
+    - $ref: '#/PolicyReportBaseRow'
+    - type: object
+      required: [cityId, cityName, countyId]
+      properties:
+        cityId: { type: integer, format: int64 }
+        cityName: { type: string }
+        countyId: { type: integer, format: int64 }
+
+PolicyReportByBrokerRow:
+  allOf:
+    - $ref: '#/PolicyReportBaseRow'
+    - type: object
+      required: [brokerId, brokerCode, brokerName]
+      properties:
+        brokerId: { type: integer, format: int64 }
+        brokerCode: { type: string }
+        brokerName: { type: string }
