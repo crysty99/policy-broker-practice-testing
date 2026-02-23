@@ -6,7 +6,8 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import learning.assignment_insurance.model.embeddable.Address;
 import learning.assignment_insurance.model.embeddable.RiskIndicators;
-import learning.assignment_insurance.util.BuildingType;
+import learning.assignment_insurance.generated.model.BuildingType;
+
 import lombok.Data;
 
 import java.math.BigDecimal;

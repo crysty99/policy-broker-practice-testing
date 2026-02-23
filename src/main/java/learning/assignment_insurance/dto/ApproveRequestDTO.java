@@ -4,5 +4,5 @@ import lombok.Data;
 
 @Data
 public class ApproveRequestDTO {
-    public String reviewComment;
+    private String reviewComment;
 }

@@ -8,6 +8,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -20,7 +21,7 @@ public class SearchUtil {
             return obj.readValue(jsonString, new TypeReference<>() {});
         } catch (Exception e) {
             log.error("Exception: ", e);
-            return null;
+            return Collections.emptyList();
         }
     }
 

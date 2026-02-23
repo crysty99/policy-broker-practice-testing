@@ -11,9 +11,6 @@ public class BrokerCommissionAdjustmentStrategy implements PremiumAdjustmentStra
 
     @Override
     public BigDecimal getAdjustment(Policy policy, LocalDate asOfDate) {
-//        User broker = policy.getBroker();
-//        if (broker == null) return BigDecimal.ZERO;
-
         BigDecimal commission = policy.getBrokerCommissionPercentage();
         if (commission == null) commission = policy.getBroker().getBrokerCommissionPercentage();
         return commission != null ? commission : BigDecimal.ZERO;

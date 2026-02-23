@@ -1,7 +1,5 @@
 package learning.assignment_insurance.service;
 
-import learning.assignment_insurance.generated.model.BrokerViewDTO;
-import learning.assignment_insurance.generated.model.BrokerViewDTOPage;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 

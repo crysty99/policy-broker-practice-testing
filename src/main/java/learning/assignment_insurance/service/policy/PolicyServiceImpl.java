@@ -8,8 +8,6 @@ import learning.assignment_insurance.model.entity.user.User;
 import learning.assignment_insurance.repository.*;
 import learning.assignment_insurance.service.policy.premium.PremiumCalculationService;
 import learning.assignment_insurance.service.user.broker.BrokerService;
-//import learning.assignment_insurance.util.BrokerStatus;
-//import learning.assignment_insurance.util.PolicyStatus;
 import learning.assignment_insurance.util.SearchUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;

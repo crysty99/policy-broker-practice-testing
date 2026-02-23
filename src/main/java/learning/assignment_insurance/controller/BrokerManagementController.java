@@ -1,15 +1,9 @@
 package learning.assignment_insurance.controller;
 
-import jakarta.validation.Valid;
-//import learning.assignment_insurance.dto.user.broker.BrokerCreateDTO;
-//import learning.assignment_insurance.dto.user.broker.BrokerSearchDTO;
-//import learning.assignment_insurance.dto.user.broker.BrokerUpdateDTO;
-//import learning.assignment_insurance.dto.user.broker.BrokerViewDTO;
 import learning.assignment_insurance.generated.api.BrokerManagementApi;
 import learning.assignment_insurance.generated.model.*;
 import learning.assignment_insurance.service.user.broker.BrokerSearchServiceImpl;
 import learning.assignment_insurance.service.user.broker.BrokerService;
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

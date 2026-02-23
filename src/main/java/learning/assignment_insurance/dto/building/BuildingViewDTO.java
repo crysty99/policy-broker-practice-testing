@@ -1,6 +1,7 @@
 package learning.assignment_insurance.dto.building;
 
-import learning.assignment_insurance.util.BuildingType;
+import learning.assignment_insurance.generated.model.BuildingType;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 

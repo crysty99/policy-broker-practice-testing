@@ -10,7 +10,7 @@ PolicyCreateDraftDTO:
     clientId: { type: integer, format: int64 }
     buildingId: { type: integer, format: int64 }
     currencyId: { type: integer, format: int64 }
-    basePremium: { type: number }
+    basePremium: { type: number, minimum: 0 }
     startDate: { type: string, format: date }
     endDate: { type: string, format: date }
 

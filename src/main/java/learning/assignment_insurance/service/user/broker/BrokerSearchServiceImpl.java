@@ -1,8 +1,6 @@
 package learning.assignment_insurance.service.user.broker;
 
 import jakarta.persistence.criteria.Predicate;
-//import learning.assignment_insurance.dto.user.broker.BrokerSearchDTO;
-//import learning.assignment_insurance.dto.user.broker.BrokerViewDTO;
 import learning.assignment_insurance.generated.model.BrokerSearchDTO;
 import learning.assignment_insurance.generated.model.BrokerViewDTO;
 import learning.assignment_insurance.generated.model.BrokerViewDTOPage;
