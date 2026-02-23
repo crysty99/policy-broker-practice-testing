@@ -1,10 +1,10 @@
 package learning.assignment_insurance.dto.policy;
 
-import learning.assignment_insurance.util.PolicyStatus;
+import learning.assignment_insurance.generated.model.PolicyStatus;
 import lombok.Data;
 
 import java.time.LocalDate;
-
+@Deprecated
 @Data
 public class PolicySearchDTO {
     private Long clientId;

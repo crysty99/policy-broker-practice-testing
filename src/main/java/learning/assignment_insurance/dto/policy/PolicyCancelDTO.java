@@ -6,6 +6,7 @@ import lombok.Data;
 
 import java.time.LocalDate;
 
+@Deprecated
 @Data
 public class PolicyCancelDTO {
 

@@ -1,10 +1,7 @@
 package learning.assignment_insurance.service.policy;
 
 import jakarta.persistence.EntityNotFoundException;
-import learning.assignment_insurance.dto.policy.PolicyCancelDTO;
-import learning.assignment_insurance.dto.policy.PolicyCreateDraftDTO;
-import learning.assignment_insurance.dto.policy.PolicyViewDTO;
-import learning.assignment_insurance.generated.model.BrokerStatus;
+import learning.assignment_insurance.generated.model.*;
 import learning.assignment_insurance.model.entity.*;
 import learning.assignment_insurance.model.entity.metadata.Currency;
 import learning.assignment_insurance.model.entity.user.User;
@@ -12,7 +9,7 @@ import learning.assignment_insurance.repository.*;
 import learning.assignment_insurance.service.policy.premium.PremiumCalculationService;
 import learning.assignment_insurance.service.user.broker.BrokerService;
 //import learning.assignment_insurance.util.BrokerStatus;
-import learning.assignment_insurance.util.PolicyStatus;
+//import learning.assignment_insurance.util.PolicyStatus;
 import learning.assignment_insurance.util.SearchUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -88,16 +85,6 @@ public class PolicyServiceImpl implements PolicyService {
         return mapToView(saved);
     }
 
-    private static void assertValidBroker(User broker, Policy policy) {
-        if (broker.getBrokerStatus() != BrokerStatus.ACTIVE) {
-            throw new IllegalStateException("Broker is inactive and cannot create policies.");
-        }
-
-        if (policy != null && !policy.getBroker().getId().equals(broker.getId())) {
-            throw new SecurityException("Only the broker who created the policy can modify it.");
-        }
-    }
-
     @Override
     @Transactional
     public PolicyViewDTO activate(Long policyId, Long currentBrokerId) {
@@ -166,14 +153,6 @@ public class PolicyServiceImpl implements PolicyService {
         return policyRepository.findByStatus(status, pageReq).map(this::mapToView);
     }
 
-    private String generatePolicyNumber() {
-        String policyNumber = "PO-" + UUID.randomUUID().toString().replace("-", "").substring(0, 8).toUpperCase();
-        if (policyRepository.existsByPolicyNumber(policyNumber)) {
-            return generatePolicyNumber();
-        }
-        return policyNumber;
-    }
-
     @Override
     public PolicyViewDTO mapToView(Policy policy) {
         String currencyCode = policy.getCurrency() != null ? policy.getCurrency().getCode() : null;
@@ -184,20 +163,37 @@ public class PolicyServiceImpl implements PolicyService {
         Long buildingId = policy.getBuilding() != null ? policy.getBuilding().getId() : null;
         Long brokerId = policy.getBroker() != null ? policy.getBroker().getId() : null;
 
-        return new PolicyViewDTO(
-                policy.getId(),
-                policy.getPolicyNumber(),
-                clientId,
-                clientName,
-                buildingId,
-                brokerId,
-                brokerUsername,
-                policy.getStatus(),
-                policy.getStartDate(),
-                policy.getEndDate(),
-                policy.getBasePremium(),
-                policy.getFinalPremium(),
-                currencyCode
-        );
+        return new PolicyViewDTO()
+                .id(policy.getId())
+                .policyNumber(policy.getPolicyNumber())
+                .clientId(clientId)
+                .clientName(clientName)
+                .buildingId(buildingId)
+                .brokerId(brokerId)
+                .brokerUsername(brokerUsername)
+                .status(policy.getStatus())
+                .startDate(policy.getStartDate())
+                .endDate(policy.getEndDate())
+                .basePremium(policy.getBasePremium())
+                .finalPremium(policy.getFinalPremium())
+                .currencyCode(currencyCode);
+    }
+
+    private String generatePolicyNumber() {
+        String policyNumber = "PO-" + UUID.randomUUID().toString().replace("-", "").substring(0, 8).toUpperCase();
+        if (policyRepository.existsByPolicyNumber(policyNumber)) {
+            return generatePolicyNumber();
+        }
+        return policyNumber;
+    }
+
+    private static void assertValidBroker(User broker, Policy policy) {
+        if (broker.getBrokerStatus() != BrokerStatus.ACTIVE) {
+            throw new IllegalStateException("Broker is inactive and cannot create policies.");
+        }
+
+        if (policy != null && !policy.getBroker().getId().equals(broker.getId())) {
+            throw new SecurityException("Only the broker who created the policy can modify it.");
+        }
     }
 }

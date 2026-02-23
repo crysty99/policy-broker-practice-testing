@@ -1,0 +1,123 @@
+getPolicyReportByCountry:
+  get:
+    tags: [PolicyReports]
+    operationId: getPolicyReportByCountry
+    x-roles: [ADMIN]
+    parameters:
+      - $ref: '../schemas/report-filters.yaml#/FromParam'
+      - $ref: '../schemas/report-filters.yaml#/ToParam'
+      - $ref: '../schemas/report-filters.yaml#/StatusParam'
+      - $ref: '../schemas/report-filters.yaml#/CurrencyParam'
+      - $ref: '../schemas/report-filters.yaml#/BuildingTypeParam'
+    responses:
+      "200":
+        description: Policies report grouped by country and currency
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/admin-reports.yaml#/PolicyReportByCountryRow'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+getPolicyReportByCounty:
+  get:
+    tags: [PolicyReports]
+    operationId: getPolicyReportByCounty
+    x-roles: [ADMIN]
+    parameters:
+      - $ref: '../schemas/report-filters.yaml#/FromParam'
+      - $ref: '../schemas/report-filters.yaml#/ToParam'
+      - $ref: '../schemas/report-filters.yaml#/StatusParam'
+      - $ref: '../schemas/report-filters.yaml#/CurrencyParam'
+      - $ref: '../schemas/report-filters.yaml#/BuildingTypeParam'
+    responses:
+      "200":
+        description: Policies report grouped by county and currency
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/admin-reports.yaml#/PolicyReportByCountyRow'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+getPolicyReportByCity:
+  get:
+    tags: [PolicyReports]
+    operationId: getPolicyReportByCity
+    x-roles: [ADMIN]
+    parameters:
+      - $ref: '../schemas/report-filters.yaml#/FromParam'
+      - $ref: '../schemas/report-filters.yaml#/ToParam'
+      - $ref: '../schemas/report-filters.yaml#/StatusParam'
+      - $ref: '../schemas/report-filters.yaml#/CurrencyParam'
+      - $ref: '../schemas/report-filters.yaml#/BuildingTypeParam'
+    responses:
+      "200":
+        description: Policies report grouped by city and currency
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/admin-reports.yaml#/PolicyReportByCityRow'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'
+
+getPolicyReportByBroker:
+  get:
+    tags: [PolicyReports]
+    operationId: getPolicyReportByBroker
+    x-roles: [ADMIN]
+    parameters:
+      - $ref: '../schemas/report-filters.yaml#/FromParam'
+      - $ref: '../schemas/report-filters.yaml#/ToParam'
+      - $ref: '../schemas/report-filters.yaml#/StatusParam'
+      - $ref: '../schemas/report-filters.yaml#/CurrencyParam'
+      - $ref: '../schemas/report-filters.yaml#/BuildingTypeParam'
+    responses:
+      "200":
+        description: Policies report grouped by broker and currency
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../schemas/admin-reports.yaml#/PolicyReportByBrokerRow'
+      "400":
+        $ref: '../responses/common.yaml#/BadRequest'
+      "401":
+        $ref: '../responses/common.yaml#/Unauthorized'
+      "403":
+        $ref: '../responses/common.yaml#/Forbidden'
+      "406":
+        $ref: '../responses/common.yaml#/NotAcceptable'
+      "500":
+        $ref: '../responses/common.yaml#/InternalServerError'

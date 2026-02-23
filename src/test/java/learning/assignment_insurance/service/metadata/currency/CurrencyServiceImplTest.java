@@ -8,7 +8,7 @@ import learning.assignment_insurance.dto.metadata.currency.CurrencyViewDTO;
 import learning.assignment_insurance.model.entity.metadata.Currency;
 import learning.assignment_insurance.repository.CurrencyRepository;
 import learning.assignment_insurance.repository.PolicyRepository;
-import learning.assignment_insurance.util.PolicyStatus;
+import learning.assignment_insurance.generated.model.PolicyStatus;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

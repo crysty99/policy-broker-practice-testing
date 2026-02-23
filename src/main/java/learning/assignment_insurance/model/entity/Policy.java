@@ -3,7 +3,8 @@ package learning.assignment_insurance.model.entity;
 import jakarta.persistence.*;
 import learning.assignment_insurance.model.entity.metadata.Currency;
 import learning.assignment_insurance.model.entity.user.User;
-import learning.assignment_insurance.util.PolicyStatus;
+import learning.assignment_insurance.generated.model.PolicyStatus;
+//import learning.assignment_insurance.util.PolicyStatus;
 import lombok.Data;
 
 import java.math.BigDecimal;

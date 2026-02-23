@@ -1,24 +1,23 @@
 package learning.assignment_insurance.controller;
 
 import jakarta.validation.Valid;
-import learning.assignment_insurance.dto.policy.PolicyCancelDTO;
-import learning.assignment_insurance.dto.policy.PolicyCreateDraftDTO;
-import learning.assignment_insurance.dto.policy.PolicySearchDTO;
-import learning.assignment_insurance.dto.policy.PolicyViewDTO;
+import learning.assignment_insurance.generated.api.PolicyManagementApi;
+import learning.assignment_insurance.generated.model.*;
 import learning.assignment_insurance.model.entity.user.User;
 import learning.assignment_insurance.service.policy.PolicySearchServiceImpl;
 import learning.assignment_insurance.service.policy.PolicyService;
-import learning.assignment_insurance.util.PolicyStatus;
-import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @Validated
 @RestController
 @PreAuthorize("hasRole('BROKER')")
-public class PolicyController {
+public class PolicyController implements PolicyManagementApi {
 
     private final PolicyService policyService;
     private final PolicySearchServiceImpl policySearchService;
@@ -28,54 +27,61 @@ public class PolicyController {
         this.policySearchService = policySearchService;
     }
 
-    @PostMapping("/createDraftPolicy")
-    public PolicyViewDTO createDraftPolicy(@Valid @RequestBody PolicyCreateDraftDTO dto,
-                                           @AuthenticationPrincipal User currentUser) {
-        return policyService.createDraft(dto, currentUser.getId());
+    @Override
+    public ResponseEntity<PolicyViewDTO> createDraftPolicy(PolicyCreateDraftDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(policyService.createDraft(dto, currentUserId()));
     }
 
-    @PostMapping("/activatePolicy")
-    public PolicyViewDTO activatePolicy(@RequestParam("policyId") Long policyId,
-                                        @AuthenticationPrincipal User currentUser) {
-        return policyService.activate(policyId, currentUser.getId());
+    @Override
+    public ResponseEntity<PolicyViewDTO> activatePolicy(Long policyId) {
+        return ResponseEntity.ok(policyService.activate(policyId, currentUserId()));
     }
 
-    @PostMapping("/cancelPolicy")
-    public PolicyViewDTO cancelPolicy(@RequestParam("policyId") Long policyId,
-                                      @Valid @RequestBody PolicyCancelDTO dto,
-                                      @AuthenticationPrincipal User currentUser) {
-        return policyService.cancel(policyId, dto, currentUser.getId());
+    @Override
+    public ResponseEntity<PolicyViewDTO> cancelPolicy(Long policyId,
+                                                      PolicyCancelDTO dto) {
+        return ResponseEntity.ok(policyService.cancel(policyId, dto, currentUserId()));
     }
 
-    @GetMapping("/listPoliciesByClient")
-    public Page<PolicyViewDTO> listPoliciesByClient(@RequestParam("clientId") Long clientId,
-                                                    @RequestParam(defaultValue = "0") Integer page,
-                                                    @RequestParam(defaultValue = "20") Integer size,
-                                                    @RequestParam(defaultValue = "[]") String sort) {
-        return policyService.listByClient(clientId, page, size, sort);
+    @Override
+    public ResponseEntity<PolicyViewDTOPage> listPoliciesByClient(Long clientId,
+                                                                  Integer page,
+                                                                  Integer size,
+                                                                  String sort) {
+        return ResponseEntity.ok(policySearchService.toView(
+                policyService.listByClient(clientId, page, size, sort)));
     }
 
-    @GetMapping("/listMyPolicies")
-    public Page<PolicyViewDTO> listMyPolicies(@AuthenticationPrincipal User currentUser,
-                                              @RequestParam(defaultValue = "0") Integer page,
-                                              @RequestParam(defaultValue = "20") Integer size,
-                                              @RequestParam(defaultValue = "[]") String sort) {
-        return policyService.listByBroker(currentUser.getId(), page, size, sort);
+    @Override
+    public ResponseEntity<PolicyViewDTOPage> listMyPolicies(Integer page,
+                                                            Integer size,
+                                                            String sort) {
+        return ResponseEntity.ok(policySearchService.toView(
+                policyService.listByBroker(currentUserId(), page, size, sort)));
     }
 
-    @GetMapping("/listPoliciesByStatus")
-    public Page<PolicyViewDTO> listPoliciesByStatus(@RequestParam("status") PolicyStatus status,
-                                                    @RequestParam(defaultValue = "0") Integer page,
-                                                    @RequestParam(defaultValue = "20") Integer size,
-                                                    @RequestParam(defaultValue = "[]") String sort) {
-        return policyService.listByStatus(status, page, size, sort);
+    @Override
+    public ResponseEntity<PolicyViewDTOPage> listPoliciesByStatus(PolicyStatus status,
+                                                                  Integer page,
+                                                                  Integer size,
+                                                                  String sort) {
+        return ResponseEntity.ok(policySearchService.toView(
+                policyService.listByStatus(status, page, size, sort)));
     }
 
-    @PostMapping("/searchPolicies")
-    public Page<PolicyViewDTO> searchPolicies(@Valid @RequestBody(required = false) PolicySearchDTO dto,
-                                              @RequestParam(defaultValue = "0") Integer page,
-                                              @RequestParam(defaultValue = "20") Integer size,
-                                              @RequestParam(defaultValue = "[]") String sort) {
-        return policySearchService.search(dto, page, size, sort);
+    @Override
+    public ResponseEntity<PolicyViewDTOPage> searchPolicies(Integer page,
+                                                            Integer size,
+                                                            String sort,
+                                                            PolicySearchDTO dto) {
+        return ResponseEntity.ok(policySearchService.toView(
+                policySearchService.search(dto, page, size, sort)));
+    }
+
+    private Long currentUserId() {
+        var authentication = SecurityContextHolder.getContext().getAuthentication();
+        var principal = (User) authentication.getPrincipal();
+        return principal.getId();
     }
 }

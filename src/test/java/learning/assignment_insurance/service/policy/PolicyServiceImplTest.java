@@ -1,17 +1,13 @@
 package learning.assignment_insurance.service.policy;
 
-import learning.assignment_insurance.dto.policy.PolicyCancelDTO;
-import learning.assignment_insurance.dto.policy.PolicyCreateDraftDTO;
-import learning.assignment_insurance.dto.policy.PolicyViewDTO;
-import learning.assignment_insurance.generated.model.BrokerStatus;
+import learning.assignment_insurance.generated.model.*;
 import learning.assignment_insurance.model.entity.*;
 import learning.assignment_insurance.model.entity.metadata.Currency;
 import learning.assignment_insurance.model.entity.user.User;
 import learning.assignment_insurance.repository.*;
 import learning.assignment_insurance.service.policy.premium.PremiumCalculationService;
 import learning.assignment_insurance.service.user.broker.BrokerService;
-//import learning.assignment_insurance.util.BrokerStatus;
-import learning.assignment_insurance.util.PolicyStatus;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

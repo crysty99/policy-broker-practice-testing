@@ -1,0 +1,62 @@
+PolicyStatus:
+  type: string
+  enum: [DRAFT, ACTIVE, EXPIRED, CANCELLED]
+  description: Policy status.
+
+PolicyCreateDraftDTO:
+  type: object
+  required: [ clientId, buildingId, currencyId, basePremium, startDate, endDate ]
+  properties:
+    clientId: { type: integer, format: int64 }
+    buildingId: { type: integer, format: int64 }
+    currencyId: { type: integer, format: int64 }
+    basePremium: { type: number }
+    startDate: { type: string, format: date }
+    endDate: { type: string, format: date }
+
+PolicyCancelDTO:
+  type: object
+  required: [ cancellationDate, reason ]
+  properties:
+    cancellationDate: { type: string, format: date }
+    reason: { type: string, minLength: 1 }
+
+PolicySearchDTO:
+  type: object
+  properties:
+    clientId: { type: integer, format: int64 }
+    brokerId: { type: integer, format: int64 }
+    buildingId: { type: integer, format: int64 }
+    status: { $ref: '#/PolicyStatus' }
+    startFrom: { type: string, format: date }
+    startTo: { type: string, format: date }
+    endFrom: { type: string, format: date }
+    endTo: { type: string, format: date }
+    policyNumber: { type: string }
+
+PolicyViewDTO:
+  type: object
+  properties:
+    id: { type: integer, format: int64 }
+    policyNumber: { type: string }
+    clientId: { type: integer, format: int64 }
+    clientName: { type: string }
+    buildingId: { type: integer, format: int64 }
+    brokerId: { type: integer, format: int64 }
+    brokerUsername: { type: string }
+    status: { $ref: '#/PolicyStatus' }
+    startDate: { type: string, format: date }
+    endDate: { type: string, format: date }
+    basePremium: { type: number }
+    finalPremium: { type: number }
+    currencyCode: { type: string }
+
+PolicyViewDTOPage:
+  type: object
+  required: [ content, totalElements, totalPages, number, size ]
+  properties:
+    content: { type: array, items: { $ref: '#/PolicyViewDTO' } }
+    totalElements: { type: integer, format: int64 }
+    totalPages: { type: integer }
+    number: { type: integer }
+    size: { type: integer }
