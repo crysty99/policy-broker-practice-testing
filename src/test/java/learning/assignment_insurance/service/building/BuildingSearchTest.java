@@ -1,7 +1,5 @@
 package learning.assignment_insurance.service.building;
 
-//import learning.assignment_insurance.dto.building.BuildingSearchDTO;
-//import learning.assignment_insurance.dto.building.BuildingViewDTO;
 import learning.assignment_insurance.generated.model.BuildingSearchDTO;
 import learning.assignment_insurance.generated.model.BuildingType;
 import learning.assignment_insurance.generated.model.BuildingViewDTO;
@@ -11,7 +9,6 @@ import learning.assignment_insurance.model.entity.geography.City;
 import learning.assignment_insurance.model.entity.geography.Country;
 import learning.assignment_insurance.model.entity.geography.County;
 import learning.assignment_insurance.repository.BuildingRepository;
-//import learning.assignment_insurance.util.BuildingType;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;

@@ -4,7 +4,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.MappedSuperclass;
-//import learning.assignment_insurance.util.BrokerStatus;
 import learning.assignment_insurance.generated.model.BrokerStatus;
 import lombok.Data;
 

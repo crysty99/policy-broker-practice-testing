@@ -11,7 +11,6 @@ import learning.assignment_insurance.model.entity.geography.City;
 import learning.assignment_insurance.model.entity.metadata.Currency;
 import learning.assignment_insurance.model.entity.user.User;
 import learning.assignment_insurance.util.Roles;
-//import learning.assignment_insurance.util.PolicyStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

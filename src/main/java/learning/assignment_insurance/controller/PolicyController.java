@@ -1,15 +1,14 @@
 package learning.assignment_insurance.controller;
 
-import jakarta.validation.Valid;
 import learning.assignment_insurance.generated.api.PolicyManagementApi;
 import learning.assignment_insurance.generated.model.*;
 import learning.assignment_insurance.model.entity.user.User;
 import learning.assignment_insurance.service.policy.PolicySearchServiceImpl;
 import learning.assignment_insurance.service.policy.PolicyService;
+import learning.assignment_insurance.service.user.broker.BrokerService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -21,10 +20,12 @@ public class PolicyController implements PolicyManagementApi {
 
     private final PolicyService policyService;
     private final PolicySearchServiceImpl policySearchService;
+    private final BrokerService brokerService;
 
-    public PolicyController(PolicyService policyService, PolicySearchServiceImpl policySearchService) {
+    public PolicyController(PolicyService policyService, PolicySearchServiceImpl policySearchService, BrokerService brokerService) {
         this.policyService = policyService;
         this.policySearchService = policySearchService;
+        this.brokerService = brokerService;
     }
 
     @Override
@@ -80,8 +81,15 @@ public class PolicyController implements PolicyManagementApi {
     }
 
     private Long currentUserId() {
-        var authentication = SecurityContextHolder.getContext().getAuthentication();
-        var principal = (User) authentication.getPrincipal();
-        return principal.getId();
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        Object principal = auth.getPrincipal();
+
+        if (principal instanceof User u) return u.getId();
+
+        if (principal instanceof org.springframework.security.core.userdetails.UserDetails ud) {
+            return brokerService.getBrokerByUsername(ud.getUsername()).getId();
+        }
+
+        throw new IllegalStateException("Unsupported principal: " + principal);
     }
 }

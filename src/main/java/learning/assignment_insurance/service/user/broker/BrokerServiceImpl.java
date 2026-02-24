@@ -2,16 +2,12 @@ package learning.assignment_insurance.service.user.broker;
 
 import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
-//import learning.assignment_insurance.dto.user.broker.BrokerCreateDTO;
-//import learning.assignment_insurance.dto.user.broker.BrokerUpdateDTO;
-//import learning.assignment_insurance.dto.user.broker.BrokerViewDTO;
 import learning.assignment_insurance.generated.model.BrokerCreateDTO;
 import learning.assignment_insurance.generated.model.BrokerStatus;
 import learning.assignment_insurance.generated.model.BrokerUpdateDTO;
 import learning.assignment_insurance.generated.model.BrokerViewDTO;
 import learning.assignment_insurance.model.entity.user.User;
 import learning.assignment_insurance.repository.UserRepository;
-//import learning.assignment_insurance.util.BrokerStatus;
 import learning.assignment_insurance.util.Roles;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -38,7 +34,7 @@ public class BrokerServiceImpl implements BrokerService {
         if (userRepository.existsUserByUsername(dto.getUsername())) {
             throw new EntityExistsException("Username already exists: " + dto.getUsername());
         }
-        if (dto.getEmail() != null && userRepository.existsByEmail(dto.getEmail())) {
+        if (userRepository.existsByEmail(dto.getEmail())) {
             throw new EntityExistsException("Email already exists: " + dto.getEmail());
         }
         if (userRepository.existsByBrokerCode(dto.getBrokerCode())) {
@@ -128,5 +124,13 @@ public class BrokerServiceImpl implements BrokerService {
                 .brokerPhone(u.getBrokerPhone())
                 .brokerStatus(u.getBrokerStatus())
                 .brokerCommissionPercentage(u.getBrokerCommissionPercentage());
+    }
+
+    @Override
+    public User getBrokerByUsername(String username) {
+        User u = userRepository.findUserByUsername(username)
+                .orElseThrow(() -> new EntityNotFoundException("User not found: " + username));
+
+        return getBroker(u.getId());
     }
 }

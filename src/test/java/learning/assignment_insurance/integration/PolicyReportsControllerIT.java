@@ -79,16 +79,7 @@ class PolicyReportsControllerIT {
                         .param("to", "2026-01-31")
                         .param("status", "ACTIVE")
                         .param("currency", "EUR"))
-
-                //temp
-                .andDo(result -> {
-                    if (result.getResolvedException() != null) {
-                        System.err.println("Resolved exception:");
-                        result.getResolvedException().printStackTrace();
-                    } else {
-                        System.err.println("No resolved exception - response status: " + result.getResponse().getStatus());
-                    }
-                })
+                
 
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith("application/json"))
@@ -109,15 +100,7 @@ class PolicyReportsControllerIT {
                         .param("status", "ACTIVE")
                         .param("currency", "EUR")
                         .param("buildingType", "OFFICE"))
-
-                .andDo(result -> {
-                    if (result.getResolvedException() != null) {
-                        System.err.println("Resolved exception:");
-                        result.getResolvedException().printStackTrace();
-                    } else {
-                        System.err.println("No resolved exception - response status: " + result.getResponse().getStatus());
-                    }
-                })
+                
 
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -132,15 +115,7 @@ class PolicyReportsControllerIT {
                         .param("to", "2026-01-20")
                         .param("status", "ACTIVE")
                         .param("currency", "EUR"))
-
-                .andDo(result -> {
-                    if (result.getResolvedException() != null) {
-                        System.err.println("Resolved exception:");
-                        result.getResolvedException().printStackTrace();
-                    } else {
-                        System.err.println("No resolved exception - response status: " + result.getResponse().getStatus());
-                    }
-                })
+                
 
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -158,15 +133,7 @@ class PolicyReportsControllerIT {
                         .param("to", "2026-01-31")
                         .param("status", "ACTIVE")
                         .param("currency", "EUR"))
-
-                .andDo(result -> {
-                    if (result.getResolvedException() != null) {
-                        System.err.println("Resolved exception:");
-                        result.getResolvedException().printStackTrace();
-                    } else {
-                        System.err.println("No resolved exception - response status: " + result.getResponse().getStatus());
-                    }
-                })
+                
 
                 .andExpect(status().isOk())
                 // broker1 has ACTIVE EUR: 100 + 50 + 25 = 175 (3 policies)
@@ -182,15 +149,7 @@ class PolicyReportsControllerIT {
                         .param("to", "2026-01-31")
                         .param("status", "CANCELLED")
                         .param("currency", "EUR"))
-
-                .andDo(result -> {
-                    if (result.getResolvedException() != null) {
-                        System.err.println("Resolved exception:");
-                        result.getResolvedException().printStackTrace();
-                    } else {
-                        System.err.println("No resolved exception - response status: " + result.getResponse().getStatus());
-                    }
-                })
+                
 
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
@@ -208,15 +167,7 @@ class PolicyReportsControllerIT {
                         .param("to", "2026-01-31")
                         .param("status", "ACTIVE")
                         .param("currency", "EUR"))
-
-                .andDo(result -> {
-                    if (result.getResolvedException() != null) {
-                        System.err.println("Resolved exception:");
-                        result.getResolvedException().printStackTrace();
-                    } else {
-                        System.err.println("No resolved exception - response status: " + result.getResponse().getStatus());
-                    }
-                })
+                
 
                 .andExpect(status().isOk())
                 // County Cluj: Cluj-Napoca active 2 policies => 2 policies total 150
@@ -236,15 +187,7 @@ class PolicyReportsControllerIT {
                         .param("status", "ACTIVE")
                         .param("currency", "EUR")
                         .param("buildingType", "RESIDENTIAL"))
-
-                .andDo(result -> {
-                    if (result.getResolvedException() != null) {
-                        System.err.println("Resolved exception:");
-                        result.getResolvedException().printStackTrace();
-                    } else {
-                        System.err.println("No resolved exception - response status: " + result.getResponse().getStatus());
-                    }
-                })
+                
 
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
@@ -260,15 +203,7 @@ class PolicyReportsControllerIT {
                         .param("to", "2026-01-31")
                         .param("status", "ACTIVE")
                         .param("currency", "EUR"))
-
-                .andDo(result -> {
-                    if (result.getResolvedException() != null) {
-                        System.err.println("Resolved exception:");
-                        result.getResolvedException().printStackTrace();
-                    } else {
-                        System.err.println("No resolved exception - response status: " + result.getResponse().getStatus());
-                    }
-                })
+                
 
                 .andExpect(status().isOk())
                 // Romania: all active EUR policies (Cluj 150 + Galati 25 + Brasov 200 = 375)
@@ -281,15 +216,7 @@ class PolicyReportsControllerIT {
                         .param("to", "2026-01-15")
                         .param("status", "ACTIVE")
                         .param("currency", "EUR"))
-
-                .andDo(result -> {
-                    if (result.getResolvedException() != null) {
-                        System.err.println("Resolved exception:");
-                        result.getResolvedException().printStackTrace();
-                    } else {
-                        System.err.println("No resolved exception - response status: " + result.getResponse().getStatus());
-                    }
-                })
+                
 
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))

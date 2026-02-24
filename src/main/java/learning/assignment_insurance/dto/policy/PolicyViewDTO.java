@@ -1,6 +1,5 @@
 package learning.assignment_insurance.dto.policy;
 
-//import learning.assignment_insurance.util.PolicyStatus;
 import learning.assignment_insurance.generated.model.PolicyStatus;
 import lombok.AllArgsConstructor;
 import lombok.Data;

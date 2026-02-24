@@ -2,7 +2,8 @@ package learning.assignment_insurance.dto.metadata.riskFactor;
 
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
-import learning.assignment_insurance.util.BuildingType;
+import learning.assignment_insurance.generated.model.BuildingType;
+
 import learning.assignment_insurance.util.RiskLevel;
 import lombok.Data;
 

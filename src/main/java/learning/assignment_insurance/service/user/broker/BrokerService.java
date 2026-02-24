@@ -1,8 +1,5 @@
 package learning.assignment_insurance.service.user.broker;
 
-//import learning.assignment_insurance.dto.user.broker.BrokerCreateDTO;
-//import learning.assignment_insurance.dto.user.broker.BrokerUpdateDTO;
-//import learning.assignment_insurance.dto.user.broker.BrokerViewDTO; old
 import learning.assignment_insurance.generated.model.BrokerCreateDTO;
 import learning.assignment_insurance.generated.model.BrokerUpdateDTO;
 import learning.assignment_insurance.generated.model.BrokerViewDTO;
@@ -22,4 +19,5 @@ public interface BrokerService {
 
     BrokerViewDTO mapToView(User user);
 
+    User getBrokerByUsername(String username);
 }

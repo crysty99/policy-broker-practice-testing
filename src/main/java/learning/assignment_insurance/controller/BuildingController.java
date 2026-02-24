@@ -1,17 +1,10 @@
 package learning.assignment_insurance.controller;
 
-import jakarta.validation.Valid;
-//import learning.assignment_insurance.dto.building.BuildingCreateDTO;
-//import learning.assignment_insurance.dto.building.BuildingSearchDTO;
-//import learning.assignment_insurance.dto.building.BuildingUpdateDTO;
-//import learning.assignment_insurance.dto.building.BuildingViewDTO;
 import learning.assignment_insurance.generated.api.BuildingManagementApi;
 import learning.assignment_insurance.generated.model.*;
-import learning.assignment_insurance.model.entity.Building;
 import learning.assignment_insurance.service.building.BuildingSearchServiceImpl;
 import learning.assignment_insurance.service.building.BuildingServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

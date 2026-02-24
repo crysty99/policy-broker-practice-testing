@@ -6,7 +6,8 @@ import learning.assignment_insurance.dto.metadata.riskFactor.RiskFactorConfigura
 import learning.assignment_insurance.dto.metadata.riskFactor.RiskFactorConfigurationViewDTO;
 import learning.assignment_insurance.model.entity.metadata.RiskFactorConfiguration;
 import learning.assignment_insurance.repository.RiskFactorConfigurationRepository;
-import learning.assignment_insurance.util.BuildingType;
+import learning.assignment_insurance.generated.model.BuildingType;
+
 import learning.assignment_insurance.util.RiskLevel;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

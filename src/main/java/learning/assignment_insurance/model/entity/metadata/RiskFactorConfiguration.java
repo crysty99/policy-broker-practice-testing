@@ -2,7 +2,9 @@ package learning.assignment_insurance.model.entity.metadata;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import learning.assignment_insurance.util.BuildingType;
+import learning.assignment_insurance.generated.model.BuildingType;
+
+import learning.assignment_insurance.generated.model.BuildingType;
 import learning.assignment_insurance.util.RiskLevel;
 
 import java.math.BigDecimal;
