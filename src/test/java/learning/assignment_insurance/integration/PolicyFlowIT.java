@@ -212,18 +212,12 @@ class PolicyFlowIT {
     @Test
     void brokerDeactivationBehaviour_adminDeactivatesBroker_thenBrokerCannotCreateNewPolicy_existingPoliciesUnaffected() throws Exception {
 
-        // ---------- Step A: broker2 creates a full draft policy (while active) ----------
+        // 1) broker2 creates a full draft policy (while active)
         long clientId;
         long buildingId;
         long existingPolicyId;
 
-        {
-            // switch security context: broker2
-            // (in JUnit, easiest is to just do the calls in blocks with separate @WithMockUser tests,
-            // but here we keep it in one test using SecurityMockMvcRequestPostProcessors.user)
-        }
-
-        // We'll use requestPostProcessor to simulate different users inside one test.
+        // switch security context: broker2
         var broker2 = org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user("broker2").roles("BROKER");
         var admin = org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user("admin").roles("ADMIN");
 
@@ -298,7 +292,7 @@ class PolicyFlowIT {
 
         long beforeCount = policyRepository.count();
 
-        // ---------- Step B: ADMIN deactivates broker2 via /setBrokerActive ----------
+        // 2) ADMIN deactivates broker2 via /setBrokerActive
         mockMvc.perform(patch("/setBrokerActive")
                         .with(admin)
                         .queryParam("id", String.valueOf(ctx.broker2ToDeactivate.getId()))
@@ -307,7 +301,7 @@ class PolicyFlowIT {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id", is(ctx.broker2ToDeactivate.getId().intValue())));
 
-        // ---------- Step C: broker2 tries to create another policy -> must be rejected ----------
+        // 3) broker2 tries to create another policy -> must be rejected
         PolicyCreateDraftDTO draft2 = new PolicyCreateDraftDTO()
                 .clientId(clientId)
                 .buildingId(buildingId)
@@ -321,17 +315,17 @@ class PolicyFlowIT {
                         .contentType(MediaType.APPLICATION_JSON)
                         .accept(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(draft2)))
-                .andExpect(status().is4xxClientError()) // 400 or 403, depinde de implementare
+                .andExpect(status().is4xxClientError())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andReturn().getResponse().getContentAsString();
 
-        // Assert ErrorResponse fields (no "generic json")
+        // Assert ErrorResponse fields
         ErrorResponse err = objectMapper.readValue(errBody, ErrorResponse.class);
         assertNotNull(err.getCode());
         assertNotNull(err.getMessage());
         assertEquals("/createDraftPolicy", err.getPath());
 
-        // ---------- Step D: existing policies remain unaffected ----------
+        // 4) existing policies remain unaffected
         em.flush();
         em.clear();
 
@@ -343,7 +337,7 @@ class PolicyFlowIT {
         assertEquals(beforeCount, afterCount, "No new policy should be created by deactivated broker");
     }
 
-    // --- helpers
+    // helpers
 
     private long createClientAndGetId(String identificationNumber, String name) throws Exception {
         ClientCreateDTO dto = new ClientCreateDTO()
@@ -362,7 +356,6 @@ class PolicyFlowIT {
     }
 
     private long createBuildingAndGetId(long clientId, long cityId) throws Exception {
-        // folosește clasa ta OpenAPI RiskIndicators (Boolean fields)
         RiskIndicators risk = new RiskIndicators()
                 .floodZone(false)
                 .earthquakeZone(false);
